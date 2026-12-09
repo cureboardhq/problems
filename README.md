@@ -8,10 +8,11 @@ score. Once merged, your entry joins the leaderboard on [cureboard.org/problems]
 | Problem | Data | Metric |
 |---|---|---|
 | [Read a person's age from their blood DNA methylation](problems/methylation-age/) | Hannum cohort, GSE40279, 656 people | Mean absolute error, years |
+| [Make a blood age clock hold in another lab](problems/methylation-age-transfer/) | Train on GSE40279, test on GSE50660 (464 people) | Mean absolute error, years |
 
 ## How to take part
 
-1. **Say you are on it.** Fork this repository and open a *draft* pull request early, with an
+1. **Say you are on it.** Fork this repository, name your branch `<problem>/<your-name>` (for example `methylation-age/julie-gbm`), and open a *draft* pull request early, with an
    empty folder `problems/<problem>/submissions/<your-github-handle>-<short-name>/`. Draft pull
    requests show on cureboard.org as "working on it now", so others see who tries what.
 2. **Get the data.** `pip install -r requirements.txt`, then

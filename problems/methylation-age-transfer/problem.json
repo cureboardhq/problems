@@ -1,0 +1,13 @@
+{
+  "slug": "methylation-age-transfer",
+  "kind": "transfer",
+  "title": "Make a blood age clock hold in another lab",
+  "question": "Train on the 656 people of the Hannum cohort, guess the age of 464 people measured elsewhere.",
+  "dataset": {
+    "name": "Hannum (GSE40279) for training, Cardiogenics (GSE50660) for testing",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50660"
+  },
+  "metric": { "name": "MAE", "label": "Mean absolute error (years)", "better": "lower" },
+  "split": { "train": 656, "test": 464 },
+  "opened": "2026-12-09"
+}
