@@ -1,0 +1,40 @@
+name: Score pull request
+
+on:
+  pull_request:
+    paths: ["problems/*/submissions/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: data-${{ hashFiles('problems/*/prepare.py', 'problems/*/split.csv') }}
+      - name: Score the submissions this pull request changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only "$BASE" HEAD -- 'problems/*/submissions/*' | awk -F/ 'NF>4 {print $2" "$4}' | sort -u > changed.txt
+          status=0
+          for p in $(cut -d' ' -f1 changed.txt | sort -u); do
+            subs=$(awk -v p="$p" '$1==p {print $2}' changed.txt | while read -r s; do [ -d "problems/$p/submissions/$s" ] && echo "$s"; done)
+            [ -z "$subs" ] && continue
+            [ -f "data/$p/X_test.npy" ] || python "problems/$p/prepare.py" "data/$p"
+            python scripts/score.py "$p" "data/$p" $subs | tee -a "$GITHUB_STEP_SUMMARY" || status=1
+          done
+          exit $status
