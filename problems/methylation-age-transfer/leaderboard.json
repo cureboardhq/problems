@@ -1,0 +1,22 @@
+{
+  "problem": "methylation-age-transfer",
+  "metric": {
+    "name": "MAE",
+    "label": "Mean absolute error (years)",
+    "better": "lower"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Elastic net on the 20,000 most age-correlated CpGs, trained on Hannum only",
+      "kind": "baseline",
+      "score": 2.644,
+      "rmse": 3.391,
+      "r": 0.8743,
+      "seconds": 698,
+      "tree": "e38f8ba65430bfb3265c594c71c3c780fa9c7a01",
+      "scored": "2026-12-09"
+    }
+  ]
+}
