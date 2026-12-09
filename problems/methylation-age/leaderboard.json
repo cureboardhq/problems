@@ -1,0 +1,22 @@
+{
+  "problem": "methylation-age",
+  "metric": {
+    "name": "MAE",
+    "label": "Mean absolute error (years)",
+    "better": "lower"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Elastic net on the 20,000 most age-correlated CpGs",
+      "kind": "baseline",
+      "score": 3.457,
+      "rmse": 4.267,
+      "r": 0.9598,
+      "seconds": 418,
+      "tree": "d6e1f5225066b25dc1b353ec09ab09d35e9505dd",
+      "scored": "2026-12-09"
+    }
+  ]
+}
