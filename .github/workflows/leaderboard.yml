@@ -19,6 +19,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # Runs queue one after the other: start from the latest main, which may hold the previous run's commit.
+      - name: Start from the latest main
+        run: git fetch --quiet origin main && git reset --quiet --hard origin/main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
