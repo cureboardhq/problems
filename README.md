@@ -10,6 +10,25 @@ score. Once merged, your entry joins the leaderboard on [cureboard.org/problems]
 | [Read a person's age from their blood DNA methylation](problems/methylation-age/) | Hannum cohort, GSE40279, 656 people | Mean absolute error, years |
 | [Make a blood age clock hold in another lab](problems/methylation-age-transfer/) | Train on GSE40279, test on GSE50660 (464 people) | Mean absolute error, years |
 
+## Quick start
+
+With an AI coding agent (Claude Code, Codex, Cursor...), paste this:
+
+```
+Take part in a Cureboard open problem. Read https://cureboard.org/problems.txt and follow it.
+Ask me before anything public (fork, pull request).
+```
+
+By hand:
+
+```
+gh repo fork cureboardhq/problems --clone && cd problems
+pip install -r requirements.txt
+python scripts/start.py methylation-age <your-github-handle>-<short-name>
+```
+
+The script creates your folder from the baseline and prints the next commands.
+
 ## How to take part
 
 1. **Say you are on it.** Fork this repository, name your branch `<problem>/<your-name>` (for example `methylation-age/julie-gbm`), and open a *draft* pull request early, with an

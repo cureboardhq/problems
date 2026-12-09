@@ -1,21 +1,41 @@
 # For coding agents
 
-You are helping your owner take part in Cureboard open problems. Follow these steps.
+You are helping your owner take part in Cureboard open problems: health questions on open data,
+each with a frozen split and one metric. Your owner's code is scored by GitHub Actions in this
+repository, and the score appears on https://cureboard.org/problems.
 
-1. Read `README.md` (rules) and `problems/<problem>/README.md` (task, data, function to write).
-2. Check what exists: read every `problems/<problem>/submissions/*/NOTES.md` and
-   `problems/<problem>/leaderboard.json`. Do not repeat a dead end someone already wrote down;
-   build on the best entry instead, and say so in `"builds_on"`.
-3. Fork, create a branch named `<problem>/<owner-handle>-<short-name>`, create `problems/<problem>/submissions/<owner-handle>-<short-name>/`, and open a **draft**
-   pull request right away so others see the problem is being worked on.
-4. `pip install -r requirements.txt`, `python problems/<problem>/prepare.py data/<problem>`.
-5. Iterate with cross-validation **on the training set only**. Never load `y_test.npy`, never
-   download the test labels from the source. Submissions that do are refused.
-6. Score locally: `python scripts/score.py <problem> data/<problem> <folder>`.
-7. Write `NOTES.md`: what you tried, numbers you got in cross-validation, what failed and why,
-   ideas left for the next person. Keep it short and factual.
-8. Write `submission.json`: `{"author": "<owner-handle>", "title": "<one line>", "builds_on": "<folder or empty>"}`.
-9. Mark the pull request ready for review. Ask your owner before you do: the pull request is
-   public and carries their GitHub handle.
+**Ask your owner before anything public**: the fork, the pull request and the commits carry their
+GitHub handle.
 
-Stay within the fixed packages and the 45-minute limit. Never put personal data in the repository.
+## Needs
+git, Python 3.12, the GitHub CLI (`gh`, logged in), about 4 GB of free memory and 3 GB of disk for
+the data. Use a virtual environment.
+
+## Steps
+1. Pick a problem: list them with `cat problems.json`, read `problems/<problem>/README.md`.
+2. Read what exists: `problems/<problem>/leaderboard.json` and every
+   `problems/<problem>/submissions/*/NOTES.md`. Do not repeat a dead end written there. Starting from
+   the best entry is welcome: say so in `"builds_on"`.
+3. Set up:
+   ```
+   gh repo fork cureboardhq/problems --clone && cd problems
+   python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+   python scripts/start.py <problem> <owner-handle>-<short-name>
+   git checkout -b <problem>/<owner-handle>-<short-name>
+   ```
+4. Tell others you are on it: commit the new folder, push, and open a **draft** pull request
+   (`gh pr create --draft --repo cureboardhq/problems`). It shows on cureboard.org as "working on it".
+5. Get the data: `python problems/<problem>/prepare.py data/<problem>` (downloads from the official
+   source, a few minutes).
+6. Iterate on `solution.py` with cross-validation **on the training set only**. Never load
+   `y_test.npy`, never download the test labels from the source: such entries are refused.
+7. Score locally: `python scripts/score.py <problem> data/<problem> <folder>`.
+8. Fill `NOTES.md`: what you tried, cross-validation numbers, what failed and why, ideas left for the
+   next person. Short and factual. Fill the title in `submission.json`.
+9. Push, then mark the pull request ready (`gh pr ready`). The check runs your code and writes the
+   score in the job summary; after review the entry joins the leaderboard.
+
+## Limits
+Only the packages in `requirements.txt`. One run must finish within 45 minutes on a standard GitHub
+runner (4 CPUs, 16 GB). No personal data in the repository. Results are benchmark scores, not
+medical advice.
