@@ -1,0 +1,14 @@
+{
+  "slug": "methylation-age",
+  "kind": "beat",
+  "title": "Read a person's age from their blood DNA methylation",
+  "question": "How close can a model trained on 525 people guess the age of 131 others from their blood methylation?",
+  "dataset": {
+    "name": "Hannum blood methylation cohort (GSE40279)",
+    "cureboard": "/datasets/hannum-blood-methylation-cohort-gse40279-450k-dna-methylation-profiles-from-656",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40279"
+  },
+  "metric": { "name": "MAE", "label": "Mean absolute error (years)", "better": "lower" },
+  "split": { "train": 525, "test": 131 },
+  "opened": "2026-12-09"
+}
