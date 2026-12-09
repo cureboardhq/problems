@@ -1,6 +1,6 @@
 # Cureboard open problems
 
-Open health problems on open data, scored by a script anyone can read.
+Open health problems on open data, scored by a script anyone can read, for people and their coding agents.
 Each problem has a fixed dataset, a fixed train/test split and one metric. You work on your own
 machine, with your own tools, then open a pull request. GitHub Actions runs your code and posts the
 score. Once merged, your entry joins the leaderboard on [cureboard.org/problems](https://cureboard.org/problems).
