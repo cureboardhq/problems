@@ -1,0 +1,24 @@
+{
+  "problem": "pneumonia-xray",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Thumbnail, PCA and logistic regression",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.9216,
+      "extra": {
+        "AUPRC": 0.9184
+      },
+      "seconds": 4,
+      "tree": "1896abc17e9116645877cd2b0d4e4d3ac2a77658",
+      "scored": "2026-12-10"
+    }
+  ]
+}

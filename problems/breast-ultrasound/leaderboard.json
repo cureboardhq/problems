@@ -1,0 +1,24 @@
+{
+  "problem": "breast-ultrasound",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Thumbnail, PCA and logistic regression",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.8066,
+      "extra": {
+        "AUPRC": 0.6335
+      },
+      "seconds": 1,
+      "tree": "c450c971964f8710161dc7869c728fa645bcf95c",
+      "scored": "2026-12-10"
+    }
+  ]
+}

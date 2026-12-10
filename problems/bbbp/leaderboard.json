@@ -1,0 +1,24 @@
+{
+  "problem": "bbbp",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Morgan fingerprints and a random forest",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.8059,
+      "extra": {
+        "AUPRC": 0.9512
+      },
+      "seconds": 3,
+      "tree": "b8546bf769170e55c17091730c93df56c36643da",
+      "scored": "2026-12-10"
+    }
+  ]
+}

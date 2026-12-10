@@ -1,0 +1,25 @@
+{
+  "problem": "retina-grade",
+  "metric": {
+    "name": "kappa",
+    "label": "Quadratic weighted kappa",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Colour histograms, thumbnail and gradient-boosted regression",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.5219,
+      "extra": {
+        "accuracy": 0.4825,
+        "macro F1": 0.3363
+      },
+      "seconds": 6,
+      "tree": "6505ff54aa10420e7a59701534c457499a2f5719",
+      "scored": "2026-12-10"
+    }
+  ]
+}

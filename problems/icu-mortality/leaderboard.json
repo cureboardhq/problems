@@ -1,0 +1,24 @@
+{
+  "problem": "icu-mortality",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "48-hour summaries and gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.8798,
+      "extra": {
+        "AUPRC": 0.5854
+      },
+      "seconds": 4,
+      "tree": "b3f122d6e76ff6cba43d3c980ff226075a1967ed",
+      "scored": "2026-12-10"
+    }
+  ]
+}

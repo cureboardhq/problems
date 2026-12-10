@@ -1,0 +1,22 @@
+{
+  "problem": "breast-cancer-survival",
+  "metric": {
+    "name": "C-index",
+    "label": "Concordance index",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Cox model on clinical columns and 20 gene components",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.6539,
+      "extra": {},
+      "seconds": 3,
+      "tree": "6fc3bdc5ffeeafc6397d70b31b4593ae51a50bcf",
+      "scored": "2026-12-10"
+    }
+  ]
+}

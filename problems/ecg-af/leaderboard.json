@@ -1,0 +1,31 @@
+{
+  "problem": "ecg-af",
+  "metric": {
+    "name": "F1 Normal/AF/Other",
+    "label": "Mean F1 of Normal, AF and Other (challenge score)",
+    "better": "higher",
+    "classes_scored": [
+      0,
+      1,
+      2
+    ]
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Heart rhythm regularity features and gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.7757,
+      "extra": {
+        "accuracy": 0.8089,
+        "macro F1": 0.7303,
+        "kappa": 0.6504
+      },
+      "seconds": 14,
+      "tree": "000056ae92908d5ea0fc8f9913cbb3603ac8e60f",
+      "scored": "2026-12-10"
+    }
+  ]
+}

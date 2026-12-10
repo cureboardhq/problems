@@ -1,0 +1,25 @@
+{
+  "problem": "ecg-age",
+  "metric": {
+    "name": "MAE",
+    "label": "Mean absolute error (years)",
+    "better": "lower"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Hand-made ECG features and gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 9.9143,
+      "extra": {
+        "RMSE": 12.4677,
+        "r": 0.6944
+      },
+      "seconds": 28,
+      "tree": "fed1aa46329bf47c1f9b0de7a55e525a5181691d",
+      "scored": "2026-12-10"
+    }
+  ]
+}

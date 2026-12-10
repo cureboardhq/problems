@@ -1,0 +1,25 @@
+{
+  "problem": "pathology-transfer",
+  "metric": {
+    "name": "accuracy",
+    "label": "Accuracy",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Colour histograms, thumbnail and gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.8436,
+      "extra": {
+        "macro F1": 0.8035,
+        "kappa": 0.8204
+      },
+      "seconds": 469,
+      "tree": "f812c0f75e60e46991238928ea751d14447b5b25",
+      "scored": "2026-12-10"
+    }
+  ]
+}

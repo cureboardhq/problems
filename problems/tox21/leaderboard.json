@@ -1,0 +1,24 @@
+{
+  "problem": "tox21",
+  "metric": {
+    "name": "macro AUROC",
+    "label": "Mean AUROC over the 12 tests",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Morgan fingerprints and one random forest per test",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.7313,
+      "extra": {
+        "macro AUPRC": 0.358
+      },
+      "seconds": 39,
+      "tree": "1ccc67f4bc1f6a92a0810b0f776c6a15a814bb7a",
+      "scored": "2026-12-10"
+    }
+  ]
+}

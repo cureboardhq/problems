@@ -1,0 +1,24 @@
+{
+  "problem": "sepsis-transfer",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "24-hour summaries and gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.6805,
+      "extra": {
+        "AUPRC": 0.1086
+      },
+      "seconds": 3,
+      "tree": "97b5396436bcab67a13b620d4247b8c09a360693",
+      "scored": "2026-12-10"
+    }
+  ]
+}

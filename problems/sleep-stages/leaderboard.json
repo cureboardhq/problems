@@ -1,0 +1,25 @@
+{
+  "problem": "sleep-stages",
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1 over the 5 stages",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Sleep band powers with neighbouring epochs and gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.7638,
+      "extra": {
+        "accuracy": 0.8367,
+        "kappa": 0.7743
+      },
+      "seconds": 23,
+      "tree": "c6e214c901b5d98b1226ab1d7749872b1766245b",
+      "scored": "2026-12-10"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "problem": "ecg-diagnosis",
+  "metric": {
+    "name": "macro AUROC",
+    "label": "Mean AUROC over the 5 classes",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Hand-made ECG features and gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.8845,
+      "extra": {
+        "macro AUPRC": 0.7464
+      },
+      "seconds": 43,
+      "tree": "07484ee71fa59d86607b130c458b4f26509f9f20",
+      "scored": "2026-12-10"
+    }
+  ]
+}

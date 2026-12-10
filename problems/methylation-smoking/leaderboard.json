@@ -1,0 +1,24 @@
+{
+  "problem": "methylation-smoking",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Logistic regression on the 5,000 most different CpGs",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.8986,
+      "extra": {
+        "AUPRC": 0.9343
+      },
+      "seconds": 13,
+      "tree": "74cbb28429af477e661ef6439b60a1f2683897c3",
+      "scored": "2026-12-10"
+    }
+  ]
+}
