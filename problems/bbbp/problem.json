@@ -1,0 +1,17 @@
+{
+  "slug": "bbbp",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Predict which drugs get into the brain",
+  "question": "Train on 1,600 molecules, predict which of 400 others cross the blood-brain barrier.",
+  "dataset": {
+    "name": "BBBP (MoleculeNet)",
+    "source": "https://moleculenet.org/datasets-1"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-10"
+}

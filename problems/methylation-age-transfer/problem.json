@@ -1,5 +1,6 @@
 {
   "slug": "methylation-age-transfer",
+  "task": "regression",
   "kind": "transfer",
   "title": "Make a blood age clock hold in another lab",
   "question": "Train on the 656 people of the Hannum cohort, guess the age of 464 people measured elsewhere.",

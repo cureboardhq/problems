@@ -1,0 +1,17 @@
+{
+  "slug": "breast-cancer-survival",
+  "task": "survival",
+  "kind": "beat",
+  "title": "Predict breast cancer survival from the tumour's genes",
+  "question": "Train on 1,584 women with breast cancer, rank 396 others by risk of dying, from clinical data and tumour gene expression.",
+  "dataset": {
+    "name": "METABRIC (cBioPortal)",
+    "source": "https://www.cbioportal.org/study/summary?id=brca_metabric"
+  },
+  "metric": {
+    "name": "C-index",
+    "label": "Concordance index",
+    "better": "higher"
+  },
+  "opened": "2026-12-10"
+}

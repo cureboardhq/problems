@@ -1,0 +1,17 @@
+{
+  "slug": "sepsis-transfer",
+  "task": "binary",
+  "kind": "transfer",
+  "title": "Warn of sepsis early, in a hospital the model has never seen",
+  "question": "Train on one hospital system's ICU stays, predict from the first 24 hours who develops sepsis later, in another.",
+  "dataset": {
+    "name": "PhysioNet/CinC Challenge 2019",
+    "source": "https://physionet.org/content/challenge-2019/1.0.0/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-10"
+}

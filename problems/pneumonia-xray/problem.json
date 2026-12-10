@@ -1,0 +1,17 @@
+{
+  "slug": "pneumonia-xray",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Spot pneumonia on a child's chest X-ray",
+  "question": "Train on 5,232 chest X-rays, rank 624 others by how likely they show pneumonia.",
+  "dataset": {
+    "name": "PneumoniaMNIST (Kermany et al.)",
+    "source": "https://medmnist.com/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-10"
+}

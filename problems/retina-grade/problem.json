@@ -1,0 +1,25 @@
+{
+  "slug": "retina-grade",
+  "task": "multiclass",
+  "kind": "beat",
+  "ordinal": true,
+  "title": "Grade diabetic eye disease from a retina photo",
+  "question": "Train on 1,200 retina photos, grade 400 others from 0 (none) to 4 (proliferative).",
+  "dataset": {
+    "name": "RetinaMNIST (DeepDRiD)",
+    "source": "https://medmnist.com/"
+  },
+  "metric": {
+    "name": "kappa",
+    "label": "Quadratic weighted kappa",
+    "better": "higher"
+  },
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "opened": "2026-12-10"
+}

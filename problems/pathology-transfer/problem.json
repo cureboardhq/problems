@@ -1,0 +1,28 @@
+{
+  "slug": "pathology-transfer",
+  "task": "multiclass",
+  "kind": "transfer",
+  "title": "Recognise colon cancer tissue on slides from new patients",
+  "question": "Train on 100,000 tissue tiles, classify 7,180 tiles from 50 other patients, gathered apart, into 9 tissue types.",
+  "dataset": {
+    "name": "PathMNIST (NCT-CRC-HE-100K and CRC-VAL-HE-7K)",
+    "source": "https://zenodo.org/records/1214456"
+  },
+  "metric": {
+    "name": "accuracy",
+    "label": "Accuracy",
+    "better": "higher"
+  },
+  "classes": [
+    "adipose",
+    "background",
+    "debris",
+    "lymphocytes",
+    "mucus",
+    "smooth muscle",
+    "normal mucosa",
+    "stroma",
+    "tumour epithelium"
+  ],
+  "opened": "2026-12-10"
+}

@@ -1,5 +1,6 @@
 {
   "slug": "methylation-age",
+  "task": "regression",
   "kind": "beat",
   "title": "Read a person's age from their blood DNA methylation",
   "question": "How close can a model trained on 525 people guess the age of 131 others from their blood methylation?",

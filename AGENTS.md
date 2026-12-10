@@ -8,8 +8,9 @@ repository, and the score appears on https://cureboard.org/problems.
 GitHub handle.
 
 ## Needs
-git, Python 3.12, the GitHub CLI (`gh`, logged in), about 4 GB of free memory and 3 GB of disk for
-the data. Use a virtual environment.
+git, Python 3.12, the GitHub CLI (`gh`, logged in) and a virtual environment. Memory and disk depend on
+the problem: most need 4 GB of memory and a few GB of disk; the blood DNA problems need about 12 GB
+of memory to build their arrays.
 
 ## Steps
 1. Pick a problem: list them with `cat problems.json`, read `problems/<problem>/README.md`.
@@ -36,6 +37,7 @@ the data. Use a virtual environment.
    score in the job summary; after review the entry joins the leaderboard.
 
 ## Limits
-Only the packages in `requirements.txt`. One run must finish within 45 minutes on a standard GitHub
+The packages in `requirements.txt`, plus any your folder lists in its own `requirements.txt` (installed
+before your run; CPU only, no GPU). One run must finish within 45 minutes on a standard GitHub
 runner (4 CPUs, 16 GB). No personal data in the repository. Results are benchmark scores, not
 medical advice.

@@ -1,0 +1,90 @@
+# Maintainers: build and check new problems on a dev/* branch before they reach main.
+# List the problems in TRY.txt; each one is prepared, described and scored with its baseline.
+name: Try new problems
+
+on:
+  push:
+    branches: ["dev/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      problems: ${{ steps.plan.outputs.problems }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        run: echo "problems=$(python3 -c 'import json; print(json.dumps(open("TRY.txt").read().split()))')" | tee -a "$GITHUB_OUTPUT"
+
+  try:
+    needs: plan
+    if: needs.plan.outputs.problems != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        problem: ${{ fromJson(needs.plan.outputs.problems) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: data/${{ matrix.problem }}
+          key: try-${{ matrix.problem }}-${{ hashFiles(format('problems/{0}/prepare.py', matrix.problem), format('problems/{0}/split.csv', matrix.problem)) }}
+      - name: Prepare
+        env:
+          P: ${{ matrix.problem }}
+        run: |
+          df -h . | tail -1
+          [ -f "data/$P/X_test.npy" ] || /usr/bin/time -f "prepare: %e s, %M KB max" python "problems/$P/prepare.py" "data/$P"
+          du -sh "data/$P"; ls -la "data/$P"
+      - name: Describe
+        env:
+          P: ${{ matrix.problem }}
+        run: |
+          python - <<'PY'
+          import numpy as np, os, pathlib
+          d = pathlib.Path("data") / os.environ["P"]
+          for f in sorted(d.glob("*.npy")):
+              a = np.load(f, mmap_mode="r") if not f.name.startswith(("y_", "groups_")) else np.load(f)
+              line = f"{f.name}: {a.shape} {a.dtype}"
+              if f.name.startswith("y_"):
+                  v = a.astype(float)
+                  if v.ndim == 1 and len(np.unique(v)) <= 12:
+                      u, c = np.unique(v, return_counts=True); line += " counts " + str(dict(zip(u.tolist(), c.tolist())))
+                  elif v.ndim == 2:
+                      line += " col means " + str(np.round(np.nanmean(v, axis=0), 3).tolist()) + " nan " + str(np.isnan(v).sum(0).tolist())
+                  else:
+                      line += f" mean {np.nanmean(v):.3f} sd {np.nanstd(v):.3f} min {np.nanmin(v):.3f} max {np.nanmax(v):.3f}"
+              if f.name.startswith("groups_"):
+                  line += f" unique {len(np.unique(a))}"
+              print(line)
+          for f in sorted(d.glob("*.txt")):
+              lines = f.read_text().split("\n")
+              print(f.name, len(lines) - 1, "lines:", lines[:6])
+          PY
+      - name: Score the baseline
+        env:
+          P: ${{ matrix.problem }}
+        run: |
+          /usr/bin/time -f "score: %e s, %M KB max" python scripts/score.py "$P" "data/$P" cureboard-baseline | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: made-${{ matrix.problem }}
+          path: |
+            data/${{ matrix.problem }}/*.csv
+            data/${{ matrix.problem }}/*.txt
+          if-no-files-found: ignore

@@ -1,0 +1,17 @@
+{
+  "slug": "ecg-age",
+  "task": "regression",
+  "kind": "beat",
+  "title": "Read a person's age from their heart's electrical trace",
+  "question": "Train on 19,342 ECGs, guess the age of 2,164 other people from 10 seconds of their heartbeat.",
+  "dataset": {
+    "name": "PTB-XL (PhysioNet)",
+    "source": "https://physionet.org/content/ptb-xl/1.0.3/"
+  },
+  "metric": {
+    "name": "MAE",
+    "label": "Mean absolute error (years)",
+    "better": "lower"
+  },
+  "opened": "2026-12-10"
+}

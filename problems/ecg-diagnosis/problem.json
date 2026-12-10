@@ -1,0 +1,25 @@
+{
+  "slug": "ecg-diagnosis",
+  "task": "multilabel",
+  "kind": "reproduce",
+  "title": "Read five heart conditions from a 12-lead ECG",
+  "question": "Train on 19,230 ECGs, tell which diagnostic classes cardiologists wrote for 2,158 others.",
+  "dataset": {
+    "name": "PTB-XL (PhysioNet)",
+    "source": "https://physionet.org/content/ptb-xl/1.0.3/"
+  },
+  "metric": {
+    "name": "macro AUROC",
+    "label": "Mean AUROC over the 5 classes",
+    "better": "higher"
+  },
+  "classes": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP"
+  ],
+  "target": 0.925,
+  "opened": "2026-12-10"
+}

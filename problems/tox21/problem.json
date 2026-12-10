@@ -1,0 +1,31 @@
+{
+  "slug": "tox21",
+  "task": "multilabel",
+  "kind": "beat",
+  "title": "Predict which chemicals are toxic, on chemistry the model has never seen",
+  "question": "Train on 6,258 molecules, predict 12 toxicity tests for 1,565 molecules with new ring systems.",
+  "dataset": {
+    "name": "Tox21 (MoleculeNet)",
+    "source": "https://tripod.nih.gov/tox21/challenge/"
+  },
+  "metric": {
+    "name": "macro AUROC",
+    "label": "Mean AUROC over the 12 tests",
+    "better": "higher"
+  },
+  "classes": [
+    "NR-AR",
+    "NR-AR-LBD",
+    "NR-AhR",
+    "NR-Aromatase",
+    "NR-ER",
+    "NR-ER-LBD",
+    "NR-PPAR-gamma",
+    "SR-ARE",
+    "SR-ATAD5",
+    "SR-HSE",
+    "SR-MMP",
+    "SR-p53"
+  ],
+  "opened": "2026-12-10"
+}

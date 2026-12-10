@@ -1,6 +1,10 @@
 """Score submissions of a problem.
 
     python scripts/score.py <problem> <data dir> [submission name ...] [--update]
+    python scripts/score.py <problem> --pending
+
+The metrics are in scripts/metrics.py. A submission folder may hold a requirements.txt: it is
+installed before the run.
 
 Without names, scores every submission. Prints a Markdown table (for the job summary).
 With --update, writes problems/<problem>/leaderboard.json and re-runs only submissions whose
@@ -10,17 +14,23 @@ import datetime, json, pathlib, subprocess, sys, tempfile, time
 
 import numpy as np
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from metrics import compute  # noqa: E402
+
 TIMEOUT = 45 * 60
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
-update = "--update" in sys.argv
-problem, data = args[0], pathlib.Path(args[1])
+# --pending: only print how many submissions need scoring (no data needed), for the workflows.
+pending_only = "--pending" in sys.argv
+update = "--update" in sys.argv or pending_only
+problem = args[0]
+data = pathlib.Path(args[1]) if len(args) > 1 else None
 root = pathlib.Path("problems") / problem
 meta = json.loads((root / "problem.json").read_text())
 board_file = root / "leaderboard.json"
 board = json.loads(board_file.read_text()) if board_file.exists() else {"problem": problem, "entries": []}
 known = {e["submission"]: e for e in board["entries"]}
-names = args[2:] or sorted(p.name for p in (root / "submissions").iterdir() if p.is_dir())
-y_test = np.load(data / "y_test.npy").astype(np.float64)
+names = args[2:] if len(args) > 2 else sorted(p.name for p in (root / "submissions").iterdir() if p.is_dir())
+y_test = np.load(data / "y_test.npy").astype(np.float64) if not pending_only else None
 
 
 def tree(path):
@@ -38,6 +48,16 @@ for name in names:
     h = tree(sub)
     if update and h and known.get(name, {}).get("tree") == h:
         continue
+    if pending_only:
+        rows.append(name)
+        continue
+    extra_reqs = sub / "requirements.txt"
+    if extra_reqs.exists():
+        pip = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "-r", str(extra_reqs)],
+                             capture_output=True, text=True, timeout=20 * 60)
+        if pip.returncode != 0:
+            failed.append((name, "requirements.txt: " + (pip.stderr.strip().splitlines() or ["pip failed"])[-1][:300]))
+            continue
     with tempfile.TemporaryDirectory() as tmp:
         out = pathlib.Path(tmp) / "pred.npy"
         start = time.time()
@@ -52,15 +72,20 @@ for name in names:
             continue
         pred = np.load(out)
         seconds = round(time.time() - start)
-    err = pred - y_test
+    try:
+        numbers = compute(meta, pred, y_test)
+    except ValueError as why:
+        failed.append((name, str(why)))
+        continue
+    main = meta["metric"]["name"]
     entry = {
         "submission": name,
         "author": info.get("author", ""),
         "title": info.get("title", name),
         "kind": info.get("kind", "entry"),
-        "score": round(float(np.abs(err).mean()), 3),
-        "rmse": round(float(np.sqrt((err ** 2).mean())), 3),
-        "r": round(float(np.corrcoef(pred, y_test)[0, 1]), 4),
+        "builds_on": info.get("builds_on", ""),
+        "score": numbers.pop(main),
+        "extra": numbers,
         "seconds": seconds,
         "tree": h,
         "scored": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
@@ -68,12 +93,19 @@ for name in names:
     known[name] = entry
     rows.append(entry)
 
+if pending_only:
+    present = {p.name for p in (root / "submissions").iterdir() if p.is_dir()}
+    print(len(rows) + len(set(known) - present))
+    sys.exit(0)
+
 label = meta["metric"]["label"]
 print(f"## {meta['title']}\n")
 if rows:
-    print(f"| Submission | {label} | RMSE | r | Time |\n|---|---|---|---|---|")
+    names_extra = list(rows[0]["extra"])
+    print(f"| Submission | {label} | " + " | ".join(names_extra) + " | Time |")
+    print("|---" * (len(names_extra) + 3) + "|")
     for e in rows:
-        print(f"| {e['submission']} | **{e['score']}** | {e['rmse']} | {e['r']} | {e['seconds']} s |")
+        print(f"| {e['submission']} | **{e['score']}** | " + " | ".join(str(e["extra"][n]) for n in names_extra) + f" | {e['seconds']} s |")
 for name, why in failed:
     print(f"\n**{name} failed:** {why}")
 

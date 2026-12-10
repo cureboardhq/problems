@@ -1,0 +1,24 @@
+{
+  "slug": "sleep-stages",
+  "task": "multiclass",
+  "kind": "beat",
+  "title": "Score sleep stages from brain waves, 30 seconds at a time",
+  "question": "Train on the nights of 16 people, score every 30 seconds of 4 other people's nights: wake, N1, N2, N3 or REM.",
+  "dataset": {
+    "name": "Sleep-EDF Expanded, Sleep Cassette (PhysioNet)",
+    "source": "https://physionet.org/content/sleep-edfx/1.0.0/"
+  },
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1 over the 5 stages",
+    "better": "higher"
+  },
+  "classes": [
+    "W",
+    "N1",
+    "N2",
+    "N3",
+    "REM"
+  ],
+  "opened": "2026-12-10"
+}

@@ -5,10 +5,24 @@ Each problem has a fixed dataset, a fixed train/test split and one metric. You w
 machine, with your own tools, then open a pull request. GitHub Actions runs your code and posts the
 score. Once merged, your entry joins the leaderboard on [cureboard.org/problems](https://cureboard.org/problems).
 
-| Problem | Data | Metric |
-|---|---|---|
-| [Read a person's age from their blood DNA methylation](problems/methylation-age/) | Hannum cohort, GSE40279, 656 people | Mean absolute error, years |
-| [Make a blood age clock hold in another lab](problems/methylation-age-transfer/) | Train on GSE40279, test on GSE50660 (464 people) | Mean absolute error, years |
+| Problem | Kind | Data | Metric |
+|---|---|---|---|
+| [Read five heart conditions from a 12-lead ECG](problems/ecg-diagnosis/) | Reproduce | PTB-XL (PhysioNet) | Mean AUROC over the 5 classes |
+| [Read a person's age from their heart's electrical trace](problems/ecg-age/) | Beat | PTB-XL (PhysioNet) | Mean absolute error (years) |
+| [Spot atrial fibrillation on a 30-second handheld ECG](problems/ecg-af/) | Beat | PhysioNet/CinC Challenge 2017 (AliveCor) | Mean F1 of Normal, AF and Other (challenge score) |
+| [Predict who dies in hospital from the first 48 hours in intensive care](problems/icu-mortality/) | Beat | PhysioNet/CinC Challenge 2012 (MIMIC-II) | AUROC |
+| [Warn of sepsis early, in a hospital the model has never seen](problems/sepsis-transfer/) | Transfer | PhysioNet/CinC Challenge 2019 | AUROC |
+| [Score sleep stages from brain waves, 30 seconds at a time](problems/sleep-stages/) | Beat | Sleep-EDF Expanded, Sleep Cassette (PhysioNet) | Macro F1 over the 5 stages |
+| [Read a person's age from their blood DNA methylation](problems/methylation-age/) | Beat | Hannum blood methylation cohort (GSE40279) | Mean absolute error (years) |
+| [Make a blood age clock hold in another lab](problems/methylation-age-transfer/) | Transfer | Hannum (GSE40279) for training, Cardiogenics (GSE50660) for testing | Mean absolute error (years) |
+| [Tell from a blood sample who has smoked](problems/methylation-smoking/) | Beat | Cardiogenics cohort (GSE50660) | AUROC |
+| [Recognise colon cancer tissue on slides from new patients](problems/pathology-transfer/) | Transfer | PathMNIST (NCT-CRC-HE-100K and CRC-VAL-HE-7K) | Accuracy |
+| [Grade diabetic eye disease from a retina photo](problems/retina-grade/) | Beat | RetinaMNIST (DeepDRiD) | Quadratic weighted kappa |
+| [Spot pneumonia on a child's chest X-ray](problems/pneumonia-xray/) | Beat | PneumoniaMNIST (Kermany et al.) | AUROC |
+| [Tell a malignant breast tumour on ultrasound](problems/breast-ultrasound/) | Beat | BreastMNIST (BUSI) | AUROC |
+| [Predict breast cancer survival from the tumour's genes](problems/breast-cancer-survival/) | Beat | METABRIC (cBioPortal) | Concordance index |
+| [Predict which chemicals are toxic, on chemistry the model has never seen](problems/tox21/) | Beat | Tox21 (MoleculeNet) | Mean AUROC over the 12 tests |
+| [Predict which drugs get into the brain](problems/bbbp/) | Beat | BBBP (MoleculeNet) | AUROC |
 
 ## Quick start
 
@@ -54,8 +68,8 @@ and improve it.
   pre-computed predictions, no weights trained elsewhere on the test samples.
 - **The test labels are public at the source** (open data). Code that reads them, or that was tuned
   on them, is refused at review. Score on the training set with cross-validation.
-- Fixed environment: Python 3.12 and the packages in `requirements.txt`. If you need another
-  package, open an issue.
+- Environment: Python 3.12 and the packages in `requirements.txt`. Need more (PyTorch, LightGBM...)?
+  Put a `requirements.txt` in your submission folder: it is installed before your run. CPU only.
 - One run must finish within 45 minutes on a standard GitHub runner.
 - No personal data in this repository, ever. Data stays at its source.
 - By contributing, you release your code under the MIT license of this repository.

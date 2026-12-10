@@ -1,0 +1,28 @@
+{
+  "slug": "ecg-af",
+  "task": "multiclass",
+  "kind": "beat",
+  "title": "Spot atrial fibrillation on a 30-second handheld ECG",
+  "question": "Train on 6,800 single-lead recordings, sort 1,700 others into normal, AF, other rhythm or noise.",
+  "dataset": {
+    "name": "PhysioNet/CinC Challenge 2017 (AliveCor)",
+    "source": "https://physionet.org/content/challenge-2017/1.0.0/"
+  },
+  "metric": {
+    "name": "F1 Normal/AF/Other",
+    "label": "Mean F1 of Normal, AF and Other (challenge score)",
+    "better": "higher",
+    "classes_scored": [
+      0,
+      1,
+      2
+    ]
+  },
+  "classes": [
+    "Normal",
+    "AF",
+    "Other",
+    "Noisy"
+  ],
+  "opened": "2026-12-10"
+}

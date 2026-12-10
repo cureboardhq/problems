@@ -1,0 +1,17 @@
+{
+  "slug": "methylation-smoking",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Tell from a blood sample who has smoked",
+  "question": "Train on 371 people, tell which of 93 others smoke or used to, from their blood DNA methylation.",
+  "dataset": {
+    "name": "Cardiogenics cohort (GSE50660)",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50660"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-10"
+}

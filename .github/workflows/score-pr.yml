@@ -8,9 +8,29 @@ permissions:
   contents: read
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      problems: ${{ steps.plan.outputs.problems }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: echo "problems=$(python3 scripts/plan.py pr "$BASE")" | tee -a "$GITHUB_OUTPUT"
+
   score:
+    needs: plan
+    if: needs.plan.outputs.problems != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        problem: ${{ fromJson(needs.plan.outputs.problems) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,18 +43,14 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/cache@v4
         with:
-          path: data
-          key: data-${{ hashFiles('problems/*/prepare.py', 'problems/*/split.csv') }}
+          path: data/${{ matrix.problem }}
+          key: data-${{ matrix.problem }}-${{ hashFiles(format('problems/{0}/prepare.py', matrix.problem), format('problems/{0}/split.csv', matrix.problem)) }}
       - name: Score the submissions this pull request changes
         env:
+          P: ${{ matrix.problem }}
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          git diff --name-only "$BASE" HEAD -- 'problems/*/submissions/*' | awk -F/ 'NF>4 {print $2" "$4}' | sort -u > changed.txt
-          status=0
-          for p in $(cut -d' ' -f1 changed.txt | sort -u); do
-            subs=$(awk -v p="$p" '$1==p {print $2}' changed.txt | while read -r s; do [ -d "problems/$p/submissions/$s" ] && echo "$s"; done)
-            [ -z "$subs" ] && continue
-            [ -f "data/$p/X_test.npy" ] || python "problems/$p/prepare.py" "data/$p"
-            python scripts/score.py "$p" "data/$p" $subs | tee -a "$GITHUB_STEP_SUMMARY" || status=1
-          done
-          exit $status
+          subs=$(git diff --name-only "$BASE" HEAD -- "problems/$P/submissions/*" | awk -F/ 'NF>4 {print $4}' | sort -u | while read -r s; do [ -d "problems/$P/submissions/$s" ] && echo "$s"; done)
+          [ -z "$subs" ] && exit 0
+          [ -f "data/$P/X_test.npy" ] || python "problems/$P/prepare.py" "data/$P"
+          python scripts/score.py "$P" "data/$P" $subs | tee -a "$GITHUB_STEP_SUMMARY"

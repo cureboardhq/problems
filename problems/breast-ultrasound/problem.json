@@ -1,0 +1,17 @@
+{
+  "slug": "breast-ultrasound",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Tell a malignant breast tumour on ultrasound",
+  "question": "Train on 624 breast ultrasound images, rank 156 others by how likely they show a malignant tumour.",
+  "dataset": {
+    "name": "BreastMNIST (BUSI)",
+    "source": "https://medmnist.com/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-10"
+}

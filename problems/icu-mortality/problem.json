@@ -1,0 +1,17 @@
+{
+  "slug": "icu-mortality",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Predict who dies in hospital from the first 48 hours in intensive care",
+  "question": "Train on 8,000 ICU stays, rank 4,000 others by their risk of dying before leaving hospital.",
+  "dataset": {
+    "name": "PhysioNet/CinC Challenge 2012 (MIMIC-II)",
+    "source": "https://physionet.org/content/challenge-2012/1.0.0/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-10"
+}

@@ -1,4 +1,18 @@
 [
+  "ecg-diagnosis",
+  "ecg-age",
+  "ecg-af",
+  "icu-mortality",
+  "sepsis-transfer",
+  "sleep-stages",
   "methylation-age",
-  "methylation-age-transfer"
+  "methylation-age-transfer",
+  "methylation-smoking",
+  "pathology-transfer",
+  "retina-grade",
+  "pneumonia-xray",
+  "breast-ultrasound",
+  "breast-cancer-survival",
+  "tox21",
+  "bbbp"
 ]
