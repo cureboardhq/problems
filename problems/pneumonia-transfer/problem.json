@@ -1,0 +1,17 @@
+{
+  "slug": "pneumonia-transfer",
+  "task": "binary",
+  "kind": "transfer",
+  "title": "Spot pneumonia in children with a model trained on adults",
+  "question": "Train on 112,120 chest X-rays from a US hospital, rank 5,856 X-rays of young children from a hospital in China by how likely they show pneumonia.",
+  "dataset": {
+    "name": "NIH ChestX-ray14 for training, Kermany paediatric chest X-rays for testing (MedMNIST)",
+    "source": "https://zenodo.org/records/10519652"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}

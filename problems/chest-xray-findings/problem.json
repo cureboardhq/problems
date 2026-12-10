@@ -1,0 +1,33 @@
+{
+  "slug": "chest-xray-findings",
+  "task": "multilabel",
+  "kind": "beat",
+  "title": "Read 14 findings on an adult chest X-ray",
+  "question": "Train on 89,687 chest X-rays, tell which of 14 findings the report mentions for 22,433 X-rays of other patients.",
+  "dataset": {
+    "name": "NIH ChestX-ray14 (ChestMNIST)",
+    "source": "https://nihcc.app.box.com/v/ChestXray-NIHCC"
+  },
+  "metric": {
+    "name": "macro AUROC",
+    "label": "Mean AUROC over the 14 findings",
+    "better": "higher"
+  },
+  "classes": [
+    "atelectasis",
+    "cardiomegaly",
+    "effusion",
+    "infiltration",
+    "mass",
+    "nodule",
+    "pneumonia",
+    "pneumothorax",
+    "consolidation",
+    "edema",
+    "emphysema",
+    "fibrosis",
+    "pleural thickening",
+    "hernia"
+  ],
+  "opened": "2026-12-11"
+}

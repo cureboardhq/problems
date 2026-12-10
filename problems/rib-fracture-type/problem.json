@@ -1,0 +1,22 @@
+{
+  "slug": "rib-fracture-type",
+  "task": "multiclass",
+  "kind": "beat",
+  "title": "Tell the type of a rib fracture on CT",
+  "question": "Train on 1,130 rib fractures seen on chest CT, tell whether 240 fractures of other patients are buckle, non-displaced or displaced.",
+  "dataset": {
+    "name": "RibFrac (FractureMNIST3D)",
+    "source": "https://ribfrac.grand-challenge.org/"
+  },
+  "metric": {
+    "name": "accuracy",
+    "label": "Accuracy",
+    "better": "higher"
+  },
+  "classes": [
+    "buckle",
+    "non-displaced",
+    "displaced"
+  ],
+  "opened": "2026-12-11"
+}

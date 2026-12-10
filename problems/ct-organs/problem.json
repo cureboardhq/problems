@@ -1,0 +1,30 @@
+{
+  "slug": "ct-organs",
+  "task": "multiclass",
+  "kind": "beat",
+  "title": "Name the organ on an abdominal CT slice",
+  "question": "Train on 41,052 CT slices from 131 scans, name the organ in 17,778 slices from 70 other scans, among 11.",
+  "dataset": {
+    "name": "LiTS abdominal CT (OrganAMNIST)",
+    "source": "https://competitions.codalab.org/competitions/17094"
+  },
+  "metric": {
+    "name": "accuracy",
+    "label": "Accuracy",
+    "better": "higher"
+  },
+  "classes": [
+    "bladder",
+    "left femur",
+    "right femur",
+    "heart",
+    "left kidney",
+    "right kidney",
+    "liver",
+    "left lung",
+    "right lung",
+    "pancreas",
+    "spleen"
+  ],
+  "opened": "2026-12-11"
+}

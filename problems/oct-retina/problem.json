@@ -1,0 +1,23 @@
+{
+  "slug": "oct-retina",
+  "task": "multiclass",
+  "kind": "beat",
+  "title": "Read retinal disease on an OCT scan",
+  "question": "Train on 108,309 retinal OCT scans, sort 1,000 scans of other patients into neovascular AMD, diabetic macular oedema, drusen or normal.",
+  "dataset": {
+    "name": "Kermany retinal OCT (OCTMNIST)",
+    "source": "https://data.mendeley.com/datasets/rscbjbr9sj/3"
+  },
+  "metric": {
+    "name": "accuracy",
+    "label": "Accuracy",
+    "better": "higher"
+  },
+  "classes": [
+    "CNV",
+    "DME",
+    "drusen",
+    "normal"
+  ],
+  "opened": "2026-12-11"
+}

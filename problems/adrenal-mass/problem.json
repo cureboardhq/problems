@@ -1,0 +1,17 @@
+{
+  "slug": "adrenal-mass",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Spot an adrenal mass from the shape of the gland",
+  "question": "Train on 1,286 adrenal gland shapes outlined on CT, rank 298 glands of other patients by how likely they carry a mass.",
+  "dataset": {
+    "name": "AdrenalMNIST3D (Zhongshan Hospital, Fudan University)",
+    "source": "https://zenodo.org/records/10519652"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}
