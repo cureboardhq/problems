@@ -1,0 +1,17 @@
+{
+  "slug": "parkinson-gait-transfer",
+  "task": "binary",
+  "kind": "transfer",
+  "title": "Recognise Parkinson's disease from the way people walk, in a study the model has never seen",
+  "question": "Train on two minutes of walking of people from two studies, tell who has Parkinson's disease in a third study.",
+  "dataset": {
+    "name": "Gait in Parkinson's Disease (PhysioNet)",
+    "source": "https://physionet.org/content/gaitpdb/1.0.0/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}

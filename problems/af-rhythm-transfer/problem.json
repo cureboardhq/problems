@@ -1,0 +1,17 @@
+{
+  "slug": "af-rhythm-transfer",
+  "task": "binary",
+  "kind": "transfer",
+  "title": "Spot atrial fibrillation from heartbeat timing alone, in another hospital's patients",
+  "question": "Train on the beat-to-beat intervals of 84 people's day-long recordings, flag atrial fibrillation in 25 other people recorded elsewhere.",
+  "dataset": {
+    "name": "Long Term AF Database and MIT-BIH Atrial Fibrillation Database (PhysioNet)",
+    "source": "https://physionet.org/content/ltafdb/1.0.0/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC over all test windows",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}

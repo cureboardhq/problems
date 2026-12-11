@@ -1,0 +1,17 @@
+{
+  "slug": "eeg-seizures",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Detect epileptic seizures in the EEG of children the model has never seen",
+  "question": "Train on scalp EEG of some children with epilepsy, tell for each 10 seconds of other children's EEG whether a seizure is going on.",
+  "dataset": {
+    "name": "CHB-MIT Scalp EEG Database (PhysioNet)",
+    "source": "https://physionet.org/content/chbmit/1.0.0/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC over all test windows",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "sleep-stages-transfer",
+  "task": "multiclass",
+  "kind": "transfer",
+  "title": "Score sleep stages in another study: poor sleepers, in hospital, some on a sleeping pill",
+  "question": "Train on 20 healthy people sleeping at home, score every 30 seconds of 44 nights of 22 people with trouble falling asleep, in hospital.",
+  "dataset": {
+    "name": "Sleep-EDF Expanded, Sleep Cassette and Sleep Telemetry (PhysioNet)",
+    "source": "https://physionet.org/content/sleep-edfx/1.0.0/"
+  },
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1 over the 5 stages",
+    "better": "higher"
+  },
+  "classes": [
+    "W",
+    "N1",
+    "N2",
+    "N3",
+    "REM"
+  ],
+  "opened": "2026-12-11"
+}
