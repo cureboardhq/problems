@@ -1,5 +1,5 @@
 {
   "author": "cureboardhq",
-  "title": "Cox-screened 100-probe metagene risk score",
+  "title": "Cox model on 20 components of the per-array standardised expression",
   "kind": "baseline"
 }

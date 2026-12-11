@@ -1,16 +1,14 @@
-"""Baseline: the genes ranked within each woman (so the two cohorts compare whatever intensity they
-were scaled to), 10 principal components learnt on both cohorts together, then a ridge-penalised Cox
-model fitted on the training cohort. numpy, scipy and scikit-learn only."""
+"""Baseline: log2 of the expression, each array centred and scaled on its own (so the two cohorts
+compare), then a ridge-penalised Cox model on 20 principal components. numpy and scipy only."""
 import numpy as np
 from scipy.optimize import minimize
-from scipy.stats import norm
 from sklearn.decomposition import PCA
 
 
-def ranks(X):
-    """One rank per gene within each woman, turned into a normal score: free of the array's scale."""
-    order = np.argsort(np.argsort(np.nan_to_num(X, nan=0.0), axis=1), axis=1)
-    return norm.ppf((order + 0.5) / X.shape[1]).astype(np.float64)
+def standardise(X):
+    """Log2, then one z-score per array: the two cohorts were scaled to different target intensities."""
+    L = np.log2(np.clip(np.nan_to_num(X, nan=1.0), 1.0, None))
+    return (L - L.mean(axis=1, keepdims=True)) / (L.std(axis=1, keepdims=True) + 1e-6)
 
 
 def cox_fit(Z, time, event, l2=1.0):
@@ -30,9 +28,9 @@ def cox_fit(Z, time, event, l2=1.0):
 
 
 def predict(X_train, y_train, X_test, probes):
-    Rtr, Rte = ranks(X_train), ranks(X_test)
-    pca = PCA(10, random_state=0).fit(np.vstack([Rtr, Rte]))
-    Ptr, Pte = pca.transform(Rtr), pca.transform(Rte)
+    Ztr, Zte = standardise(X_train), standardise(X_test)
+    pca = PCA(20, random_state=0).fit(Ztr)
+    Ptr, Pte = pca.transform(Ztr), pca.transform(Zte)
     mu, sd = Ptr.mean(0), Ptr.std(0) + 1e-6
     beta = cox_fit((Ptr - mu) / sd, y_train[:, 0], y_train[:, 1], l2=5.0)
     return ((Pte - mu) / sd) @ beta
