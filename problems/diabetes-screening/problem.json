@@ -1,0 +1,21 @@
+{
+  "slug": "diabetes-screening",
+  "task": "binary",
+  "kind": "transfer",
+  "title": "Find raised blood sugar without measuring blood sugar",
+  "question": "Train on the 2011-2016 survey cycles (15,613 adults), predict which of the 5,018 adults of the 2017-2018 cycle have an HbA1c of 6.5% or more.",
+  "dataset": {
+    "name": "NHANES 2011-2018 (CDC)",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11",
+  "split": {
+    "train": 15613,
+    "test": 5018
+  }
+}

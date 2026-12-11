@@ -1,0 +1,21 @@
+{
+  "slug": "hiv-activity",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Find the molecules that stop HIV replicating",
+  "question": "Train on 32,896 screened compounds, rank 8,224 molecules with new ring systems by how likely they are to stop HIV replicating.",
+  "dataset": {
+    "name": "NCI AIDS antiviral screen (MoleculeNet)",
+    "source": "https://wiki.nci.nih.gov/spaces/NCIDTPdata/pages/158204006/AIDS+Antiviral+Screen+Data"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11",
+  "split": {
+    "train": 32896,
+    "test": 8224
+  }
+}

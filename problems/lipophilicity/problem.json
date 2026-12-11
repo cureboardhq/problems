@@ -1,0 +1,21 @@
+{
+  "slug": "lipophilicity",
+  "task": "regression",
+  "kind": "beat",
+  "title": "Predict how much a molecule prefers fat to water",
+  "question": "Train on 3,360 drug-like molecules with a measured logD at pH 7.4, predict it for 840 molecules with new ring systems.",
+  "dataset": {
+    "name": "Lipophilicity, ChEMBL (MoleculeNet)",
+    "source": "https://moleculenet.org/datasets-1"
+  },
+  "metric": {
+    "name": "RMSE",
+    "label": "Root mean squared error (logD)",
+    "better": "lower"
+  },
+  "opened": "2026-12-11",
+  "split": {
+    "train": 3360,
+    "test": 840
+  }
+}

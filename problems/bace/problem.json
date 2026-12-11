@@ -1,0 +1,21 @@
+{
+  "slug": "bace",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Predict which molecules block the enzyme behind amyloid plaques",
+  "question": "Train on 1,210 tested molecules, predict which of 303 others, with new ring systems, inhibit BACE-1.",
+  "dataset": {
+    "name": "BACE-1 (MoleculeNet)",
+    "source": "https://moleculenet.org/datasets-1"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11",
+  "split": {
+    "train": 1210,
+    "test": 303
+  }
+}

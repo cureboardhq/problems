@@ -1,0 +1,49 @@
+{
+  "slug": "sider",
+  "task": "multilabel",
+  "kind": "beat",
+  "title": "Predict a drug's side effects from its structure",
+  "question": "Train on 1,141 marketed drugs, predict for 286 others, with new ring systems, which of 26 organ systems appear in their side effects.",
+  "dataset": {
+    "name": "SIDER (MoleculeNet)",
+    "source": "http://sideeffects.embl.de/"
+  },
+  "metric": {
+    "name": "macro AUROC",
+    "label": "Mean AUROC over the 26 organ systems",
+    "better": "higher"
+  },
+  "classes": [
+    "Hepatobiliary disorders",
+    "Metabolism and nutrition disorders",
+    "Eye disorders",
+    "Investigations",
+    "Musculoskeletal and connective tissue disorders",
+    "Gastrointestinal disorders",
+    "Social circumstances",
+    "Immune system disorders",
+    "Reproductive system and breast disorders",
+    "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+    "General disorders and administration site conditions",
+    "Endocrine disorders",
+    "Surgical and medical procedures",
+    "Vascular disorders",
+    "Blood and lymphatic system disorders",
+    "Skin and subcutaneous tissue disorders",
+    "Congenital, familial and genetic disorders",
+    "Infections and infestations",
+    "Respiratory, thoracic and mediastinal disorders",
+    "Psychiatric disorders",
+    "Renal and urinary disorders",
+    "Pregnancy, puerperium and perinatal conditions",
+    "Ear and labyrinth disorders",
+    "Cardiac disorders",
+    "Nervous system disorders",
+    "Injury, poisoning and procedural complications"
+  ],
+  "opened": "2026-12-11",
+  "split": {
+    "train": 1141,
+    "test": 286
+  }
+}
