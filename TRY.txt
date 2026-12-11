@@ -1,1 +1,10 @@
+clintox
+hiv-activity
+lipophilicity
+solubility
+bace
+sider
+heart-disease-transfer
+hospital-readmission
+diabetes-screening
 breast-metastasis-transfer
