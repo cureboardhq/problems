@@ -2,7 +2,7 @@
 
 What this does: Baseline: a 32 x 32 thumbnail, reduced to 100 components (PCA), then one logistic regression per finding. No neural network: room to beat it.
 
-Score when the problem opened: SCORE_PENDING
+Score when the problem opened: mean AUROC 0.676 (mean AUPRC 0.098).
 
 Ideas left for the next person:
 - A small convolutional network, or a pre-trained one fine-tuned: thumbnails throw away nodules and fine lines.

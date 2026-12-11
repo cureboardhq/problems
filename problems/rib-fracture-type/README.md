@@ -35,4 +35,4 @@ def predict(X_train, y_train, X_test, info):
 `python scripts/start.py rib-fracture-type <your-github-handle>-<short-name>`. Need another package (PyTorch,
 LightGBM...)? Add a `requirements.txt` to your folder.
 
-**Going further.** The published networks barely pass one correct answer in two: this one is open. The 64-voxel cubes show four times more detail than the 28-voxel ones of the paper.
+**Going further.** The published networks barely pass one correct answer in two: this one is open. The 64-voxel cubes show far more detail than the 28-voxel ones of the paper.

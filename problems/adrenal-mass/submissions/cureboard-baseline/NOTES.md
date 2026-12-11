@@ -2,7 +2,7 @@
 
 What this does: Baseline: the shape shrunk to 16 x 16 x 16 voxels plus its volume, reduced to 50 components (PCA), then logistic regression. No neural network: room to beat it.
 
-Score when the problem opened: SCORE_PENDING
+Score when the problem opened: AUROC 0.758 (AUPRC 0.43).
 
 Ideas left for the next person:
 - Hand-made shape measures: volume, surface area, thickness of each limb, bounding box.

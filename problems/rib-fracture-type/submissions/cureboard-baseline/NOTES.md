@@ -2,7 +2,7 @@
 
 What this does: Baseline: the CT cube shrunk to 16 x 16 x 16 voxels, reduced to 50 components (PCA), then logistic regression over the three types. No neural network: room to beat it.
 
-Score when the problem opened: SCORE_PENDING
+Score when the problem opened: accuracy 0.488 (macro F1 0.39, kappa 0.16).
 
 Ideas left for the next person:
 - A small 3D network at full 64-voxel resolution: the paper only used 28 voxels.
