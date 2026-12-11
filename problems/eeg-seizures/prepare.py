@@ -10,7 +10,7 @@ samples x 18 channels (the standard bipolar montage, resampled from 256 to 128 H
 groups_*.npy: the person. features.txt: the channel names. Rows are in time order within each file.
 Split by person (split.csv, drawn once): about a quarter of the people test, never mixed.
 """
-import pathlib, random, re, shutil, sys
+import pathlib, random, re, shutil, sys, urllib.parse
 
 import numpy as np
 from scipy.signal import decimate
@@ -53,7 +53,7 @@ def main(out):
     person = lambda case: 1 if case == 21 else case
     people = sorted({person(c) for c, _ in files.values()})
     split = frozen_split(HERE, out, [str(p) for p in people], [0] * len(people), test_share=0.25)
-    download_many(((f"{PREFIX}/{n[:5]}/{n}", raw / n) for n in files), workers=8, label="EDF files")
+    download_many(((f"{PREFIX}/{n[:5]}/{urllib.parse.quote(n)}", raw / n) for n in files), workers=8, label="EDF files")
     parts = {"train": ([], [], []), "test": ([], [], [])}
     for name in sorted(files):
         case, seizures = files[name]

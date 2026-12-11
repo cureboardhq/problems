@@ -108,7 +108,7 @@ class EDF:
         o += ns * (32 + 80)
         self.samples = [int(field(o, 8, i)) for i in range(ns)]
         self.scale = list(zip(pmin, pmax, dmin, dmax))
-        self.fs = [s / self.duration for s in self.samples]
+        self.fs = [s / self.duration if self.duration else 0.0 for s in self.samples]
         try:
             d, t = raw[168:176].decode(), raw[176:184].decode()
             day, month, year = (int(x) for x in d.split("."))

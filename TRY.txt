@@ -1,1 +1,1 @@
-eeg-seizures motor-imagery heart-sounds-transfer parkinson-gait-transfer sleep-stages-transfer af-rhythm-transfer
+eeg-seizures sleep-stages-transfer ecg-beats-transfer
