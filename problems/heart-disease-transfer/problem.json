@@ -1,0 +1,17 @@
+{
+  "slug": "heart-disease-transfer",
+  "task": "binary",
+  "kind": "transfer",
+  "title": "Spot narrowed heart arteries in hospitals the model has never seen",
+  "question": "Train on the Cleveland Clinic patients, predict narrowed coronary arteries in three other hospitals.",
+  "dataset": {
+    "name": "Heart Disease (UCI)",
+    "source": "https://archive.ics.uci.edu/dataset/45/heart+disease"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}

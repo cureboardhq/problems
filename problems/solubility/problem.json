@@ -1,0 +1,17 @@
+{
+  "slug": "solubility",
+  "task": "regression",
+  "kind": "beat",
+  "title": "Predict how well a molecule dissolves in water",
+  "question": "Train on compounds with a measured water solubility, predict it for compounds with new ring systems.",
+  "dataset": {
+    "name": "ESOL / Delaney (MoleculeNet)",
+    "source": "https://moleculenet.org/datasets-1"
+  },
+  "metric": {
+    "name": "RMSE",
+    "label": "Root mean squared error (log mol/L)",
+    "better": "lower"
+  },
+  "opened": "2026-12-11"
+}

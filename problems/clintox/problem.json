@@ -1,0 +1,17 @@
+{
+  "slug": "clintox",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Tell which drug candidates fail a trial for toxicity",
+  "question": "Train on molecules with a known fate, predict which of the others failed a clinical trial because of toxicity.",
+  "dataset": {
+    "name": "ClinTox (MoleculeNet)",
+    "source": "https://moleculenet.org/datasets-1"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}

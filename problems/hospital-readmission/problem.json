@@ -1,0 +1,17 @@
+{
+  "slug": "hospital-readmission",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Predict who comes back to hospital within a month",
+  "question": "Train on inpatient stays of people with diabetes, predict who is admitted again within 30 days.",
+  "dataset": {
+    "name": "Diabetes 130-US hospitals, 1999-2008 (UCI)",
+    "source": "https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}

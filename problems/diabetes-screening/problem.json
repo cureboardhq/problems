@@ -1,0 +1,17 @@
+{
+  "slug": "diabetes-screening",
+  "task": "binary",
+  "kind": "transfer",
+  "title": "Find raised blood sugar without measuring blood sugar",
+  "question": "Train on three survey cycles, predict in the next one who has an HbA1c of 6.5% or more.",
+  "dataset": {
+    "name": "NHANES 2011-2018 (CDC)",
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}
