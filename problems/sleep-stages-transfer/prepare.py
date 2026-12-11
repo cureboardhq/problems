@@ -3,9 +3,9 @@ test on the Sleep Telemetry study.
 
     python problems/sleep-stages-transfer/prepare.py data/sleep-stages-transfer
 
-Train: the 20 first people of the Sleep Cassette study (healthy, 25 to 34 years old, recorded at home
-in 1989-1994). Test: the 22 people of the Sleep Telemetry study (people with mild difficulty falling
-asleep, recorded in hospital in 1994, two nights each: one after a placebo pill, one after temazepam,
+Train: the 20 first people of the Sleep Cassette study (healthy, 25 to 34 years old, recorded at
+home). Test: the 22 people of the Sleep Telemetry study (people with mild difficulty falling
+asleep, recorded in hospital, two nights each: one after a placebo pill, one after temazepam,
 a sleeping pill). Same channels, same scoring rules. One row per 30-second epoch: X_*.npy (float32,
 epochs x 3000 samples x 3 channels at 100 Hz: EEG Fpz-Cz, EEG Pz-Oz, horizontal EOG, microvolts),
 y_*.npy (0 Wake, 1 N1, 2 N2, 3 N3, 4 REM; stages 3 and 4 of the old scoring are merged into N3),

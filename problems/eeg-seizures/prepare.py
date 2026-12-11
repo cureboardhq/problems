@@ -2,8 +2,9 @@
 
     python problems/eeg-seizures/prepare.py data/eeg-seizures
 
-Only the one-hour files that contain a seizure are used (141 files from 23 recordings of 22
-children; chb21 is chb01 recorded again 1.5 years later, so both count as one person). From each file:
+Only the files (mostly one hour long) that contain a seizure are used: 141 files from the 24 cases
+chb01 to chb24, of which 3 (chb12_27 to chb12_29, another montage) are left out. chb21 is chb01
+recorded again 1.5 years later, so both count as one person: 23 people. From each file:
 every 10-second window fully inside a seizure (y = 1) and 60 windows drawn at random among those fully
 outside (y = 0); windows that straddle a seizure edge are left out. X_*.npy: float32, windows x 1280
 samples x 18 channels (the standard bipolar montage, resampled from 256 to 128 Hz, microvolts).
