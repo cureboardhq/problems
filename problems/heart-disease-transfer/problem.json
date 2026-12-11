@@ -3,7 +3,7 @@
   "task": "binary",
   "kind": "transfer",
   "title": "Spot narrowed heart arteries in hospitals the model has never seen",
-  "question": "Train on the Cleveland Clinic patients, predict narrowed coronary arteries in three other hospitals.",
+  "question": "Train on the 303 Cleveland Clinic patients, predict narrowed coronary arteries for 617 patients of three other hospitals.",
   "dataset": {
     "name": "Heart Disease (UCI)",
     "source": "https://archive.ics.uci.edu/dataset/45/heart+disease"
@@ -13,5 +13,9 @@
     "label": "AUROC",
     "better": "higher"
   },
-  "opened": "2026-12-11"
+  "opened": "2026-12-11",
+  "split": {
+    "train": 303,
+    "test": 617
+  }
 }

@@ -3,7 +3,7 @@
   "task": "survival",
   "kind": "transfer",
   "title": "Predict breast cancer spread in another cohort",
-  "question": "Train on one hospital's untreated breast cancers, rank the women of a European cohort by risk of distant metastasis.",
+  "question": "Train on the 200 women of the Mainz cohort, rank the 198 women of the TRANSBIG cohort by their risk of a distant metastasis.",
   "dataset": {
     "name": "Mainz (GSE11121) for training, TRANSBIG (GSE7390) for testing",
     "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE7390"
@@ -13,5 +13,9 @@
     "label": "Concordance index",
     "better": "higher"
   },
-  "opened": "2026-12-11"
+  "opened": "2026-12-11",
+  "split": {
+    "train": 200,
+    "test": 198
+  }
 }

@@ -3,7 +3,7 @@
   "task": "binary",
   "kind": "beat",
   "title": "Predict who comes back to hospital within a month",
-  "question": "Train on inpatient stays of people with diabetes, predict who is admitted again within 30 days.",
+  "question": "Train on 55,992 patients, predict which of 13,998 others were admitted again within 30 days of leaving.",
   "dataset": {
     "name": "Diabetes 130-US hospitals, 1999-2008 (UCI)",
     "source": "https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008"
@@ -13,5 +13,9 @@
     "label": "AUROC",
     "better": "higher"
   },
-  "opened": "2026-12-11"
+  "opened": "2026-12-11",
+  "split": {
+    "train": 55992,
+    "test": 13998
+  }
 }

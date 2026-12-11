@@ -1,37 +1,38 @@
-"""Baseline: log2 of the expression, each array centred and scaled on its own (so the two cohorts
-compare), the 100 probe sets most associated with metastasis in the training cohort (Cox score test),
-then a risk score that adds the ones linked to metastasis and subtracts the others. numpy only."""
+"""Baseline: the genes ranked within each woman (so the two cohorts compare whatever intensity they
+were scaled to), 10 principal components learnt on both cohorts together, then a ridge-penalised Cox
+model fitted on the training cohort. numpy, scipy and scikit-learn only."""
 import numpy as np
-
-KEEP = 100
-
-
-def standardise(X):
-    """Log2, then one z-score per array: the two cohorts were scaled to different target intensities."""
-    L = np.log2(np.clip(np.nan_to_num(X, nan=1.0), 1.0, None))
-    return (L - L.mean(axis=1, keepdims=True)) / (L.std(axis=1, keepdims=True) + 1e-6)
+from scipy.optimize import minimize
+from scipy.stats import norm
+from sklearn.decomposition import PCA
 
 
-def cox_score(Z, time, event):
-    """The Cox score statistic of every column, the usual one-gene-at-a-time screening: for each
-    metastasis, how far that woman's expression sits from the average of everyone still at risk."""
-    order = np.argsort(time, kind="stable")
-    Z, event = Z[order], event[order].astype(bool)
-    n = len(time)
-    at_risk = np.arange(n, 0, -1)[:, None]
-    total = np.cumsum(Z[::-1], axis=0)[::-1]
-    total2 = np.cumsum((Z ** 2)[::-1], axis=0)[::-1]
-    mean = total / at_risk
-    var = np.maximum(total2 / at_risk - mean ** 2, 1e-12)
-    u = (Z[event] - mean[event]).sum(0)
-    v = var[event].sum(0)
-    return u / np.sqrt(v)
+def ranks(X):
+    """One rank per gene within each woman, turned into a normal score: free of the array's scale."""
+    order = np.argsort(np.argsort(np.nan_to_num(X, nan=0.0), axis=1), axis=1)
+    return norm.ppf((order + 0.5) / X.shape[1]).astype(np.float64)
+
+
+def cox_fit(Z, time, event, l2=1.0):
+    order = np.argsort(-time, kind="stable")
+    Z, event = Z[order], event[order]
+
+    def loss(beta):
+        eta = Z @ beta
+        e = np.exp(eta - eta.max())
+        risk = np.cumsum(e)
+        weighted = np.cumsum(e[:, None] * Z, axis=0)
+        ll = (event * (eta - eta.max() - np.log(risk))).sum()
+        grad = (event[:, None] * (Z - weighted / risk[:, None])).sum(0)
+        return -ll + l2 * beta @ beta, -grad + 2 * l2 * beta
+
+    return minimize(loss, np.zeros(Z.shape[1]), jac=True, method="L-BFGS-B").x
 
 
 def predict(X_train, y_train, X_test, probes):
-    Ztr, Zte = standardise(X_train), standardise(X_test)
-    z = cox_score(Ztr, y_train[:, 0], y_train[:, 1])
-    picked = np.argsort(-np.abs(z))[:KEEP]
-    weights = np.sign(z[picked])
-    mu, sd = Ztr[:, picked].mean(0), Ztr[:, picked].std(0) + 1e-6
-    return (((Zte[:, picked] - mu) / sd) * weights).mean(axis=1)
+    Rtr, Rte = ranks(X_train), ranks(X_test)
+    pca = PCA(10, random_state=0).fit(np.vstack([Rtr, Rte]))
+    Ptr, Pte = pca.transform(Rtr), pca.transform(Rte)
+    mu, sd = Ptr.mean(0), Ptr.std(0) + 1e-6
+    beta = cox_fit((Ptr - mu) / sd, y_train[:, 0], y_train[:, 1], l2=5.0)
+    return ((Pte - mu) / sd) @ beta
