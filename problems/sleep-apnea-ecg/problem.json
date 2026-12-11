@@ -1,0 +1,17 @@
+{
+  "slug": "sleep-apnea-ecg",
+  "task": "binary",
+  "kind": "beat",
+  "title": "Spot sleep apnea minute by minute from a single ECG lead",
+  "question": "Train on the nights of 35 people, tell for each minute of 35 other people's nights whether their breathing stopped.",
+  "dataset": {
+    "name": "Apnea-ECG Database (PhysioNet)",
+    "source": "https://physionet.org/content/apnea-ecg/1.0.0/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC over all test minutes",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}

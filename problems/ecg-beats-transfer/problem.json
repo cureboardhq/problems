@@ -1,0 +1,23 @@
+{
+  "slug": "ecg-beats-transfer",
+  "task": "multiclass",
+  "kind": "transfer",
+  "title": "Classify heartbeats recorded in another country, on other machines",
+  "question": "Train on the heartbeats of 44 Holter recordings from Boston, label every beat of 75 recordings from St Petersburg: normal, supraventricular, ventricular or fusion.",
+  "dataset": {
+    "name": "MIT-BIH Arrhythmia Database and St Petersburg INCART 12-lead Arrhythmia Database (PhysioNet)",
+    "source": "https://physionet.org/content/incartdb/1.0.0/"
+  },
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1 over the 4 beat classes",
+    "better": "higher"
+  },
+  "classes": [
+    "N",
+    "S",
+    "V",
+    "F"
+  ],
+  "opened": "2026-12-11"
+}

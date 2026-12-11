@@ -1,0 +1,17 @@
+{
+  "slug": "heart-sounds-transfer",
+  "task": "binary",
+  "kind": "transfer",
+  "title": "Tell abnormal heart sounds, recorded by another team with another stethoscope",
+  "question": "Train on heart sound recordings from five databases, tell normal from abnormal hearts in a sixth one, collected elsewhere.",
+  "dataset": {
+    "name": "PhysioNet/CinC Challenge 2016 (heart sounds)",
+    "source": "https://physionet.org/content/challenge-2016/1.0.0/"
+  },
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "opened": "2026-12-11"
+}
