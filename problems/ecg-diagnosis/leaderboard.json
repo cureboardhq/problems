@@ -7,6 +7,20 @@
   },
   "entries": [
     {
+      "submission": "gregorybartolo-resnet1d",
+      "author": "gregorybartolo",
+      "title": "Small 1D ResNet on 2.5 s crops of the raw 12 leads, sliding-window average at test",
+      "kind": "entry",
+      "builds_on": "cureboard-baseline",
+      "score": 0.935,
+      "extra": {
+        "macro AUPRC": 0.8384
+      },
+      "seconds": 311,
+      "tree": "08a8b70ed827c2abc3a8c77611d99866ae95c087",
+      "scored": "2026-12-11"
+    },
+    {
       "submission": "cureboard-baseline",
       "author": "cureboardhq",
       "title": "Hand-made ECG features and gradient-boosted trees",
