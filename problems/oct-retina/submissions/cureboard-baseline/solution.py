@@ -1,5 +1,5 @@
 """Baseline: a 32 x 32 thumbnail, reduced to 100 components (PCA), then a gradient-boosted tree
-model. No neural network: room to beat it."""
+model with balanced class weights (the test set is balanced, the training set is not). No neural network: room to beat it."""
 import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -16,6 +16,6 @@ def thumbs(X, size=32):
 
 def predict(X_train, y_train, X_test, features_):
     pca = PCA(100, random_state=0).fit(thumbs(X_train[::4]))
-    model = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, random_state=0)
+    model = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, random_state=0, class_weight="balanced")
     model.fit(pca.transform(thumbs(X_train)), y_train)
     return model.predict_proba(pca.transform(thumbs(X_test)))
