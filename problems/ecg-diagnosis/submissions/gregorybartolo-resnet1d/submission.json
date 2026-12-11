@@ -1,0 +1,5 @@
+{
+  "author": "gregorybartolo",
+  "title": "Small 1D ResNet on 2.5 s crops of the raw 12 leads, sliding-window average at test",
+  "builds_on": "cureboard-baseline"
+}
