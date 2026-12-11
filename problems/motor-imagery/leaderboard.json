@@ -1,0 +1,24 @@
+{
+  "problem": "motor-imagery",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC (right versus left fist)",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Mu and beta band power per channel, centred on each person, logistic regression",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.6433,
+      "extra": {
+        "AUPRC": 0.6288
+      },
+      "seconds": 14,
+      "tree": "45ceec041438e84d3fd0fd48df74e51c9eaa9905",
+      "scored": "2026-12-11"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "problem": "parkinson-gait-transfer",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Stride timing and its variability from foot force, random forest",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.7488,
+      "extra": {
+        "AUPRC": 0.8033
+      },
+      "seconds": 1,
+      "tree": "ed485efd5b3214a99a43b16099947ca97a08eb9b",
+      "scored": "2026-12-11"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "problem": "heart-sounds-transfer",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Sound spectrum and beat rhythm of the envelope, gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.5767,
+      "extra": {
+        "AUPRC": 0.7669
+      },
+      "seconds": 8,
+      "tree": "9c2d8c271b220e06b38dcc8cd686de68de3f723f",
+      "scored": "2026-12-11"
+    }
+  ]
+}

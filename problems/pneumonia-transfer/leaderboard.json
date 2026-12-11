@@ -1,0 +1,24 @@
+{
+  "problem": "pneumonia-transfer",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Normalised thumbnail, PCA and logistic regression on the NIH pneumonia label",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.7935,
+      "extra": {
+        "AUPRC": 0.9145
+      },
+      "seconds": 14,
+      "tree": "2cd9bf7ff1f228e1793d727eeb3a8da688669e98",
+      "scored": "2026-12-11"
+    }
+  ]
+}

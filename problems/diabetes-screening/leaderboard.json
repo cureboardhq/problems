@@ -1,0 +1,24 @@
+{
+  "problem": "diabetes-screening",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "A gradient-boosted tree model on the 17 columns, missing values left to the model",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.8023,
+      "extra": {
+        "AUPRC": 0.3749
+      },
+      "seconds": 1,
+      "tree": "6c8dbcdde66694b9be71001e5b3da7e357dfa557",
+      "scored": "2026-12-11"
+    }
+  ]
+}

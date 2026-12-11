@@ -1,0 +1,24 @@
+{
+  "problem": "eeg-seizures",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC over all test windows",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "EEG band powers and line length relative to each person, gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.8664,
+      "extra": {
+        "AUPRC": 0.6172
+      },
+      "seconds": 12,
+      "tree": "6dd45fd0f26f3bfbfe818c63c4b066b9ea4f945f",
+      "scored": "2026-12-11"
+    }
+  ]
+}

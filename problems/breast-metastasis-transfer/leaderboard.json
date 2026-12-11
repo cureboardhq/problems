@@ -1,0 +1,22 @@
+{
+  "problem": "breast-metastasis-transfer",
+  "metric": {
+    "name": "C-index",
+    "label": "Concordance index",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Cox model on 20 components of the per-array standardised expression",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.5815,
+      "extra": {},
+      "seconds": 1,
+      "tree": "cd84cfb6b3c7658f2ce7bc477fdfe678c458b267",
+      "scored": "2026-12-11"
+    }
+  ]
+}

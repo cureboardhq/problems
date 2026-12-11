@@ -1,0 +1,25 @@
+{
+  "problem": "solubility",
+  "metric": {
+    "name": "RMSE",
+    "label": "Root mean squared error (log mol/L)",
+    "better": "lower"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Morgan fingerprints (radius 2, 2048 bits) and a random forest",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 1.7189,
+      "extra": {
+        "MAE": 1.3356,
+        "r": 0.6601
+      },
+      "seconds": 9,
+      "tree": "ae5ce097bac37bf0f2319c3cd7393cf6fb700f60",
+      "scored": "2026-12-11"
+    }
+  ]
+}

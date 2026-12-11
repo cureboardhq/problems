@@ -1,0 +1,24 @@
+{
+  "problem": "hiv-activity",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Morgan fingerprints (radius 2, 2048 bits) and a random forest",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.749,
+      "extra": {
+        "AUPRC": 0.2706
+      },
+      "seconds": 46,
+      "tree": "aa6729a65431d7d2b36585adf36ddaf334dc6fb5",
+      "scored": "2026-12-11"
+    }
+  ]
+}

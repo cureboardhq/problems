@@ -1,0 +1,25 @@
+{
+  "problem": "ct-organs",
+  "metric": {
+    "name": "accuracy",
+    "label": "Accuracy",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Thumbnail, PCA and gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.7747,
+      "extra": {
+        "macro F1": 0.7737,
+        "kappa": 0.7469
+      },
+      "seconds": 28,
+      "tree": "9f256e87ada53cf8a1d9ca37b4a6451b12303e7b",
+      "scored": "2026-12-11"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "problem": "oct-retina",
+  "metric": {
+    "name": "accuracy",
+    "label": "Accuracy",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Thumbnail, PCA and gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.614,
+      "extra": {
+        "macro F1": 0.5903,
+        "kappa": 0.4853
+      },
+      "seconds": 41,
+      "tree": "df6a6e1b7127dfcf753dfcbb5b9b669d5001d697",
+      "scored": "2026-12-11"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "problem": "chest-xray-findings",
+  "metric": {
+    "name": "macro AUROC",
+    "label": "Mean AUROC over the 14 findings",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Thumbnail, PCA and one logistic regression per finding",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.6763,
+      "extra": {
+        "macro AUPRC": 0.0982
+      },
+      "seconds": 41,
+      "tree": "af7ea12dfcd349882b42500b83b03244af07067e",
+      "scored": "2026-12-11"
+    }
+  ]
+}

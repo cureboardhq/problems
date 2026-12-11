@@ -1,0 +1,24 @@
+{
+  "problem": "clintox",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Morgan fingerprints (radius 2, 2048 bits) and a random forest",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.841,
+      "extra": {
+        "AUPRC": 0.2623
+      },
+      "seconds": 3,
+      "tree": "120f254066abd2733e87fcecf498907058040abb",
+      "scored": "2026-12-11"
+    }
+  ]
+}

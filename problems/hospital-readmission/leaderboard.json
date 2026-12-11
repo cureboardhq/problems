@@ -1,0 +1,24 @@
+{
+  "problem": "hospital-readmission",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "A gradient-boosted tree model on all the columns as they are built",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.6567,
+      "extra": {
+        "AUPRC": 0.178
+      },
+      "seconds": 6,
+      "tree": "e8bd0cab06c3c00605f71fe17797ff3988214939",
+      "scored": "2026-12-11"
+    }
+  ]
+}

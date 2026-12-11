@@ -1,0 +1,25 @@
+{
+  "problem": "ecg-beats",
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1 over the 4 beat classes",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Beat timing relative to each person's rhythm, beat shape, gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.5283,
+      "extra": {
+        "accuracy": 0.8958,
+        "kappa": 0.5438
+      },
+      "seconds": 6,
+      "tree": "aa5e770f33f616992277b1e4aa1a491da35da580",
+      "scored": "2026-12-11"
+    }
+  ]
+}

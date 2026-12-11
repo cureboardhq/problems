@@ -1,0 +1,24 @@
+{
+  "problem": "heart-disease-transfer",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "A gradient-boosted tree model on the 13 columns, which copes with the missing values by it",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.826,
+      "extra": {
+        "AUPRC": 0.8575
+      },
+      "seconds": 1,
+      "tree": "c7cdc9b0b50b3def40e2d1c78e81487d94e1929a",
+      "scored": "2026-12-11"
+    }
+  ]
+}

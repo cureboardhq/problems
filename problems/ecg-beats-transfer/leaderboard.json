@@ -1,0 +1,25 @@
+{
+  "problem": "ecg-beats-transfer",
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1 over the 4 beat classes",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "The ecg-beats baseline unchanged: beat timing relative to each person, beat shape, gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.624,
+      "extra": {
+        "accuracy": 0.957,
+        "kappa": 0.8276
+      },
+      "seconds": 14,
+      "tree": "fd7a940de0940040a1d18200c87acff40c9e5e6a",
+      "scored": "2026-12-11"
+    }
+  ]
+}

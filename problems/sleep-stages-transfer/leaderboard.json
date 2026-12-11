@@ -1,0 +1,25 @@
+{
+  "problem": "sleep-stages-transfer",
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1 over the 5 stages",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "The sleep-stages baseline unchanged: band powers with neighbouring epochs, gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.73,
+      "extra": {
+        "accuracy": 0.7795,
+        "kappa": 0.6841
+      },
+      "seconds": 63,
+      "tree": "271f6d407d8adf77e4e01e7b778fa5ef9cdc5426",
+      "scored": "2026-12-11"
+    }
+  ]
+}

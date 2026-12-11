@@ -1,0 +1,24 @@
+{
+  "problem": "sleep-apnea-ecg",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC over all test minutes",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Heart rate swings and beat height per minute, with neighbouring minutes, gradient-boosted trees",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.9363,
+      "extra": {
+        "AUPRC": 0.9098
+      },
+      "seconds": 22,
+      "tree": "17783970bb20766e5b2c27cfcc0723a1c6b913fd",
+      "scored": "2026-12-11"
+    }
+  ]
+}

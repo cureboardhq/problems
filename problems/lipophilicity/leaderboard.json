@@ -1,0 +1,25 @@
+{
+  "problem": "lipophilicity",
+  "metric": {
+    "name": "RMSE",
+    "label": "Root mean squared error (logD)",
+    "better": "lower"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Morgan fingerprints (radius 2, 2048 bits) and a random forest",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 1.0082,
+      "extra": {
+        "MAE": 0.7884,
+        "r": 0.5705
+      },
+      "seconds": 78,
+      "tree": "1cc1b274fac41df30cd913076c246cc132f41dac",
+      "scored": "2026-12-11"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "problem": "rib-fracture-type",
+  "metric": {
+    "name": "accuracy",
+    "label": "Accuracy",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Shrunk CT cube, PCA and logistic regression",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.4875,
+      "extra": {
+        "macro F1": 0.3944,
+        "kappa": 0.1552
+      },
+      "seconds": 3,
+      "tree": "321216fd7a03cd7b74c0a5f6d8ebe471a058972b",
+      "scored": "2026-12-11"
+    }
+  ]
+}

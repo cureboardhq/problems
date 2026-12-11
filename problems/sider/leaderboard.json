@@ -1,0 +1,24 @@
+{
+  "problem": "sider",
+  "metric": {
+    "name": "macro AUROC",
+    "label": "Mean AUROC over the 26 organ systems",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Morgan fingerprints (radius 2, 2048 bits) and a random forest per organ system",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.5907,
+      "extra": {
+        "macro AUPRC": 0.6619
+      },
+      "seconds": 19,
+      "tree": "471df8259ab7d539b6b0ae2ad4f2faae5bcf8450",
+      "scored": "2026-12-11"
+    }
+  ]
+}
