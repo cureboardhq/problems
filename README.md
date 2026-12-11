@@ -23,6 +23,30 @@ score. Once merged, your entry joins the leaderboard on [cureboard.org/problems]
 | [Predict breast cancer survival from the tumour's genes](problems/breast-cancer-survival/) | Beat | METABRIC (cBioPortal) | Concordance index |
 | [Predict which chemicals are toxic, on chemistry the model has never seen](problems/tox21/) | Beat | Tox21 (MoleculeNet) | Mean AUROC over the 12 tests |
 | [Predict which drugs get into the brain](problems/bbbp/) | Beat | BBBP (MoleculeNet) | AUROC |
+| [Read 14 findings on an adult chest X-ray](problems/chest-xray-findings/) | Beat | NIH ChestX-ray14 (ChestMNIST) | Mean AUROC over the 14 findings |
+| [Spot pneumonia in children with a model trained on adults](problems/pneumonia-transfer/) | Transfer | NIH ChestX-ray14 for training, Kermany paediatric chest X-rays for testing (MedMNIST) | AUROC |
+| [Read retinal disease on an OCT scan](problems/oct-retina/) | Beat | Kermany retinal OCT (OCTMNIST) | Accuracy |
+| [Name the organ on an abdominal CT slice](problems/ct-organs/) | Beat | LiTS abdominal CT (OrganAMNIST) | Accuracy |
+| [Spot an adrenal mass from the shape of the gland](problems/adrenal-mass/) | Beat | AdrenalMNIST3D (Zhongshan Hospital, Fudan University) | AUROC |
+| [Tell the type of a rib fracture on CT](problems/rib-fracture-type/) | Beat | RibFrac (FractureMNIST3D) | Accuracy |
+| [Classify the heartbeats of people the model has never seen](problems/ecg-beats/) | Beat | MIT-BIH Arrhythmia Database (PhysioNet) | Macro F1 over the 4 beat classes |
+| [Classify heartbeats recorded in another country, on other machines](problems/ecg-beats-transfer/) | Transfer | MIT-BIH Arrhythmia Database and St Petersburg INCART 12-lead Arrhythmia Database (PhysioNet) | Macro F1 over the 4 beat classes |
+| [Spot sleep apnea minute by minute from a single ECG lead](problems/sleep-apnea-ecg/) | Beat | Apnea-ECG Database (PhysioNet) | AUROC over all test minutes |
+| [Detect epileptic seizures in the EEG of children the model has never seen](problems/eeg-seizures/) | Beat | CHB-MIT Scalp EEG Database (PhysioNet) | AUROC over all test windows |
+| [Read from the EEG which hand a person imagines moving](problems/motor-imagery/) | Beat | EEG Motor Movement/Imagery Dataset (PhysioNet) | AUROC (right versus left fist) |
+| [Tell abnormal heart sounds, recorded by another team with another stethoscope](problems/heart-sounds-transfer/) | Transfer | PhysioNet/CinC Challenge 2016 (heart sounds) | AUROC |
+| [Recognise Parkinson's disease from the way people walk, in a study the model has never seen](problems/parkinson-gait-transfer/) | Transfer | Gait in Parkinson's Disease (PhysioNet) | AUROC |
+| [Score sleep stages in another study: poor sleepers, in hospital, some on a sleeping pill](problems/sleep-stages-transfer/) | Transfer | Sleep-EDF Expanded, Sleep Cassette and Sleep Telemetry (PhysioNet) | Macro F1 over the 5 stages |
+| [Tell which drug candidates fail a trial for toxicity](problems/clintox/) | Beat | ClinTox (MoleculeNet) | AUROC |
+| [Find the molecules that stop HIV replicating](problems/hiv-activity/) | Beat | NCI AIDS antiviral screen (MoleculeNet) | AUROC |
+| [Predict how much a molecule prefers fat to water](problems/lipophilicity/) | Beat | Lipophilicity, ChEMBL (MoleculeNet) | Root mean squared error (logD) |
+| [Predict how well a molecule dissolves in water](problems/solubility/) | Beat | ESOL / Delaney (MoleculeNet) | Root mean squared error (log mol/L) |
+| [Predict which molecules block the enzyme behind amyloid plaques](problems/bace/) | Beat | BACE-1 (MoleculeNet) | AUROC |
+| [Predict a drug's side effects from its structure](problems/sider/) | Beat | SIDER (MoleculeNet) | Mean AUROC over the 26 organ systems |
+| [Spot narrowed heart arteries in hospitals the model has never seen](problems/heart-disease-transfer/) | Transfer | Heart Disease (UCI) | AUROC |
+| [Predict who comes back to hospital within a month](problems/hospital-readmission/) | Beat | Diabetes 130-US hospitals, 1999-2008 (UCI) | AUROC |
+| [Find raised blood sugar without measuring blood sugar](problems/diabetes-screening/) | Transfer | NHANES 2011-2018 (CDC) | AUROC |
+| [Predict breast cancer spread in another cohort](problems/breast-metastasis-transfer/) | Transfer | Mainz (GSE11121) for training, TRANSBIG (GSE7390) for testing | Concordance index |
 
 ## Quick start
 
