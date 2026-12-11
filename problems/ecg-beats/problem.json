@@ -1,0 +1,23 @@
+{
+  "slug": "ecg-beats",
+  "task": "multiclass",
+  "kind": "beat",
+  "title": "Classify the heartbeats of people the model has never seen",
+  "question": "Train on the heartbeats of 22 people, label every beat of 22 other people: normal, supraventricular, ventricular or fusion.",
+  "dataset": {
+    "name": "MIT-BIH Arrhythmia Database (PhysioNet)",
+    "source": "https://physionet.org/content/mitdb/1.0.0/"
+  },
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1 over the 4 beat classes",
+    "better": "higher"
+  },
+  "classes": [
+    "N",
+    "S",
+    "V",
+    "F"
+  ],
+  "opened": "2026-12-11"
+}
