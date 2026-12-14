@@ -80,7 +80,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: data/${{ matrix.problem }}
           key: data2-${{ matrix.problem }}-${{ hashFiles(format('problems/{0}/prepare.py', matrix.problem), format('problems/{0}/split.csv', matrix.problem)) }}
