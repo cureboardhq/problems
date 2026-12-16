@@ -7,6 +7,20 @@
   },
   "entries": [
     {
+      "submission": "gregorybartolo-eeg",
+      "author": "gregorybartolo",
+      "title": "Person-scaled EEG features (boosted + extra trees) and a channel-shared 1D CNN, rank-averaged and centred per person",
+      "kind": "entry",
+      "builds_on": "cureboard-baseline",
+      "score": 0.9288,
+      "extra": {
+        "AUPRC": 0.72
+      },
+      "seconds": 714,
+      "tree": "14d9943fcdf394995ac90d8f7900899079c79786",
+      "scored": "2026-12-16"
+    },
+    {
       "submission": "cureboard-baseline",
       "author": "cureboardhq",
       "title": "EEG band powers and line length relative to each person, gradient-boosted trees",
