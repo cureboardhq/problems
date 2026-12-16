@@ -158,11 +158,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          for dir in boards/board-*/; do
-            [ -f "$dir/leaderboard.json" ] && cp "$dir/leaderboard.json" "problems/$(basename "$dir" | sed 's/^board-//')/leaderboard.json"
+          # With one artifact the download has no sub-folder, with several it has one per artifact:
+          # find the files wherever they are, and take the problem name from the file itself.
+          find boards -name leaderboard.json | while read -r f; do
+            p=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["problem"])' "$f")
+            [[ "$p" =~ ^[a-z0-9-]+$ && -d "problems/$p" ]] && cp "$f" "problems/$p/leaderboard.json"
           done
-          for f in boards/sums-*/*.sha256; do
-            [ -f "$f" ] && cp "$f" "problems/$(basename "$f" .sha256)/data.sha256"
+          find boards -name '*.sha256' | while read -r f; do
+            p=$(basename "$f" .sha256)
+            [[ "$p" =~ ^[a-z0-9-]+$ && -d "problems/$p" ]] && cp "$f" "problems/$p/data.sha256"
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
