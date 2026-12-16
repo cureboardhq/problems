@@ -4,12 +4,12 @@ updates:
     directory: /
     schedule:
       interval: monthly
-  # The scoring packages (requirements.txt), in one monthly pull request. Review before merging:
-  # a new numpy or scikit-learn can shift scores slightly between old and new submissions.
+  # The scoring packages (requirements.txt) stay pinned: a new version shifts scores and can break
+  # baselines (tested 16/12/2026: scikit-learn 1.10 broke two of them). So no version updates here
+  # (limit 0), only Dependabot security updates. A deliberate upgrade comes with fixed baselines,
+  # new data.sha256 and a full rescore.
   - package-ecosystem: pip
     directory: /
     schedule:
       interval: monthly
-    groups:
-      scoring-packages:
-        patterns: ["*"]
+    open-pull-requests-limit: 0
