@@ -1,0 +1,22 @@
+{
+  "problem": "mutation-survival",
+  "metric": {
+    "name": "C-index",
+    "label": "Concordance index",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Gradient-boosted trees on the log of the time to death",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.593,
+      "extra": {},
+      "seconds": 11,
+      "tree": "8ff46de11a4b6cee4e9dc2598a12ad68b2a41cf4",
+      "scored": "2026-12-17"
+    }
+  ]
+}

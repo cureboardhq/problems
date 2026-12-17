@@ -1,0 +1,24 @@
+{
+  "problem": "mortality-5y",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Gradient-boosted trees on the whole panel",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.907,
+      "extra": {
+        "AUPRC": 0.4889
+      },
+      "seconds": 6,
+      "tree": "4032a09bc8ef93ef23adf973f12d07b849d596e2",
+      "scored": "2026-12-17"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "problem": "pan-cancer-type",
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1",
+    "better": "higher"
+  },
+  "entries": [
+    {
+      "submission": "cureboard-baseline",
+      "author": "cureboardhq",
+      "title": "Top 3,000 variable genes, multinomial logistic regression",
+      "kind": "baseline",
+      "builds_on": "",
+      "score": 0.9403,
+      "extra": {
+        "accuracy": 0.9591,
+        "kappa": 0.957
+      },
+      "seconds": 13,
+      "tree": "77fb4eae43eef4db85aabc1ec0363784ee43c7c5",
+      "scored": "2026-12-17"
+    }
+  ]
+}
