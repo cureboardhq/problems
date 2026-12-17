@@ -13,7 +13,7 @@ died within five years of their examination.
 
 **Data.** [NHANES](https://wwwn.cdc.gov/nchs/nhanes/) with the
 [NCHS linked mortality public-use files](https://www.cdc.gov/nchs/data-linkage/mortality-public.htm),
-the 2019 release. Nothing about the cause of death is given. Please cite NCHS.
+the 2019 release. [Cureboard page of the mortality files](https://cureboard.org/datasets/nhanes-public-use-linked-mortality-files-death-status-and-cause-through-2019). Nothing about the cause of death is given. Please cite NCHS.
 
 `python problems/mortality-5y/prepare.py data/mortality-5y` downloads the data from its official
 source and builds the arrays the scorer uses: age, sex, income, education, body measures, blood

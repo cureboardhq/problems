@@ -12,7 +12,7 @@ adults examined in 2011-2014.
 
 **Data.** [NHANES](https://wwwn.cdc.gov/nchs/nhanes/) with the
 [NCHS linked mortality public-use files](https://www.cdc.gov/nchs/data-linkage/mortality-public.htm),
-the 2019 release. Columns are built exactly as in
+the 2019 release. [Cureboard page of the mortality files](https://cureboard.org/datasets/nhanes-public-use-linked-mortality-files-death-status-and-cause-through-2019). Columns are built exactly as in
 [mortality-5y](https://cureboard.org/problems/mortality-5y), so a model written for one runs on the
 other. Please cite NCHS.
 
