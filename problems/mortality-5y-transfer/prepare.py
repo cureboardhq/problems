@@ -10,7 +10,8 @@ model written for one runs on the other. X_*.npy: float32, adults x columns (age
 education, body measures, blood pressure, smoking, race and ethnicity, then the standard laboratory
 panel, biochemistry and blood count). NaN when a measurement is missing. features.txt names the
 columns. y_*.npy: 1 if the person had died within five years of the examination, 0 if still alive
-then. People lost from the follow-up before five years are left out. ids_*.txt: first year of the
+then. People lost from the follow-up before five years are left out; people who died later
+than five years count as alive at five years. ids_*.txt: first year of the
 cycle and the survey's own person number. The split is the era, so there is no split.csv.
 """
 import pathlib, shutil, sys

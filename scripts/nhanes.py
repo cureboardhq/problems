@@ -49,17 +49,19 @@ MONTHS = 60  # five years
 
 def read_mortality(raw, first, second):
     """{person number: (died, months from the examination)} for one cycle, eligible adults only.
-    Fixed-width public file: person number in columns 1-6, eligibility in 15, death in 16, then the
-    months since the interview and since the examination as the last two values of the line."""
+    Fixed-width public file: person number in columns 1-6, eligibility in 15, death in 16, the months
+    since the interview in 43-45 and the months since the examination in 46-48. Those last two are
+    written left-aligned in their three columns and run into each other when both are three digits,
+    so they are read by position, never by splitting on spaces."""
     path = download(MORTALITY.format(first, second), raw / f"mort_{first}.dat")
     out = {}
     for line in path.read_text().replace("\r", "").splitlines():
         if line[14] != "1":  # not eligible for the mortality follow-up (under 18 at the interview)
             continue
-        tail = line[21:].split()
-        if len(tail) != 2 or tail[1] == ".":
+        months = line[45:48].strip()
+        if not months.isdigit():  # no examination, so no follow-up from one
             continue
-        out[int(line[0:6])] = (line[15] == "1", int(tail[1]))
+        out[int(line[0:6])] = (line[15] == "1", int(months))
     return out
 
 

@@ -8,7 +8,8 @@ five-year outcome is known. X_*.npy: float32, adults x columns: age, sex, income
 measures, blood pressure, smoking, race and ethnicity, then the whole standard laboratory panel of
 the survey, biochemistry and blood count, as measured in every cycle. NaN when a measurement is
 missing. features.txt names the columns. y_*.npy: 1 if the person had died within five years of the
-examination, 0 if still alive then. People lost from the follow-up before five years are left out.
+examination, 0 if still alive then. People lost from the follow-up before five years are left out; people who died later
+than five years count as alive at five years.
 Nothing about the cause of death is given. ids_*.txt: first year of the cycle and the survey's own
 person number. Split (split.csv, frozen): 20% of the deaths and 20% of the others drawn once.
 """
