@@ -38,5 +38,9 @@
   "heart-disease-transfer",
   "hospital-readmission",
   "diabetes-screening",
-  "breast-metastasis-transfer"
+  "breast-metastasis-transfer",
+  "pan-cancer-type",
+  "mutation-survival",
+  "mortality-5y",
+  "mortality-5y-transfer"
 ]

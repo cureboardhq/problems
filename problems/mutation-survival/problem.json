@@ -1,0 +1,17 @@
+{
+  "slug": "mutation-survival",
+  "task": "survival",
+  "kind": "beat",
+  "title": "Predict survival from a tumour's mutations, in any cancer",
+  "question": "Train on patients whose tumour was sequenced on a 410-gene panel, rank the others by risk of dying.",
+  "dataset": {
+    "name": "MSK-IMPACT 2017 (cBioPortal)",
+    "source": "https://www.cbioportal.org/study/summary?id=msk_impact_2017"
+  },
+  "metric": {
+    "name": "C-index",
+    "label": "Concordance index",
+    "better": "higher"
+  },
+  "opened": "2026-12-17"
+}

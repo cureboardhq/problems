@@ -1,0 +1,52 @@
+{
+  "slug": "pan-cancer-type",
+  "task": "multiclass",
+  "kind": "beat",
+  "title": "Name the cancer from the tumour's gene activity",
+  "question": "Train on tumours of 33 cancer types, name the type of the others from the activity of 20,530 genes.",
+  "dataset": {
+    "name": "TCGA pan-cancer gene expression (UCSC Xena)",
+    "source": "https://xenabrowser.net/datapages/?host=https://tcga.xenahubs.net"
+  },
+  "metric": {
+    "name": "macro F1",
+    "label": "Macro F1",
+    "better": "higher"
+  },
+  "classes": [
+    "adrenal cortex (ACC)",
+    "bladder (BLCA)",
+    "breast (BRCA)",
+    "cervix (CESC)",
+    "bile duct (CHOL)",
+    "colon (COAD)",
+    "lymphoma (DLBC)",
+    "oesophagus (ESCA)",
+    "glioblastoma (GBM)",
+    "head and neck (HNSC)",
+    "kidney chromophobe (KICH)",
+    "kidney clear cell (KIRC)",
+    "kidney papillary (KIRP)",
+    "leukaemia (LAML)",
+    "lower grade glioma (LGG)",
+    "liver (LIHC)",
+    "lung adenocarcinoma (LUAD)",
+    "lung squamous (LUSC)",
+    "mesothelioma (MESO)",
+    "ovary (OV)",
+    "pancreas (PAAD)",
+    "phaeochromocytoma (PCPG)",
+    "prostate (PRAD)",
+    "rectum (READ)",
+    "sarcoma (SARC)",
+    "melanoma (SKCM)",
+    "stomach (STAD)",
+    "testis (TGCT)",
+    "thyroid (THCA)",
+    "thymus (THYM)",
+    "uterus endometrial (UCEC)",
+    "uterine carcinosarcoma (UCS)",
+    "uveal melanoma (UVM)"
+  ],
+  "opened": "2026-12-17"
+}

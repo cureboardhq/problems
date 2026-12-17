@@ -1,0 +1,17 @@
+{
+  "slug": "mortality-5y-transfer",
+  "kind": "transfer",
+  "title": "Predict five-year death in people measured years later",
+  "question": "Train on the 2005-2010 survey cycles, predict five-year death in the adults of the 2011-2014 cycles.",
+  "task": "binary",
+  "metric": {
+    "name": "AUROC",
+    "label": "AUROC",
+    "better": "higher"
+  },
+  "dataset": {
+    "name": "NHANES 2005-2014 with the NCHS linked mortality files (CDC)",
+    "source": "https://www.cdc.gov/nchs/data-linkage/mortality-public.htm"
+  },
+  "opened": "2026-12-17"
+}
