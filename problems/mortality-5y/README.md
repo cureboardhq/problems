@@ -6,7 +6,7 @@ national death index. So for tens of thousands of adults we know what a routine 
 and whether they were alive five years later. This is the plain version of the question the ageing
 clocks try to answer: how much of a person's near future is readable in the ordinary numbers?
 
-**Task.** Train on TRAIN_N adults measured between 2005 and 2014, predict which of TEST_N others had
+**Task.** Train on 21,893 adults measured between 2005 and 2014, predict which of 5,473 others had
 died within five years of their examination.
 
 **Kind.** Beat: beat the best score on the board.

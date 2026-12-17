@@ -2,7 +2,7 @@
   "slug": "mortality-5y",
   "kind": "beat",
   "title": "Predict who dies within five years, from an ordinary check-up",
-  "question": "Train on adults measured by the national survey, predict which of the others had died five years later.",
+  "question": "Train on 21,893 adults measured by the national survey, predict which of 5,473 others had died five years later.",
   "task": "binary",
   "metric": {
     "name": "AUROC",
@@ -13,5 +13,9 @@
     "name": "NHANES 2005-2014 with the NCHS linked mortality files (CDC)",
     "source": "https://www.cdc.gov/nchs/data-linkage/mortality-public.htm"
   },
-  "opened": "2026-12-17"
+  "opened": "2026-12-17",
+  "split": {
+    "train": 21893,
+    "test": 5473
+  }
 }

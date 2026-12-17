@@ -6,7 +6,7 @@ of 20,530 genes in about ten thousand tumours of 33 kinds. Can a model name the 
 kind of cancer, from those numbers alone? It matters for the patients whose cancer is found as a
 metastasis with no known primary: the tissue of origin decides the treatment.
 
-**Task.** Train on TRAIN_N tumours of 33 cancer types, name the type of TEST_N others from the
+**Task.** Train on 7,721 tumours of 33 cancer types, name the type of 1,930 others from the
 activity of 20,530 genes.
 
 **Kind.** Beat: beat the best score on the board.

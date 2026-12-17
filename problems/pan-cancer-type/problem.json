@@ -3,7 +3,7 @@
   "task": "multiclass",
   "kind": "beat",
   "title": "Name the cancer from the tumour's gene activity",
-  "question": "Train on tumours of 33 cancer types, name the type of the others from the activity of 20,530 genes.",
+  "question": "Train on 7,721 tumours of 33 cancer types, name the type of 1,930 others from the activity of 20,530 genes.",
   "dataset": {
     "name": "TCGA pan-cancer gene expression (UCSC Xena)",
     "source": "https://xenabrowser.net/datapages/?host=https://tcga.xenahubs.net"
@@ -48,5 +48,9 @@
     "uterine carcinosarcoma (UCS)",
     "uveal melanoma (UVM)"
   ],
-  "opened": "2026-12-17"
+  "opened": "2026-12-17",
+  "split": {
+    "train": 7721,
+    "test": 1930
+  }
 }

@@ -5,7 +5,7 @@ laboratory methods, machines and reference ranges that moved in between. Nothing
 changes, only the sample and the measurement. This is the honest test of a risk score built on
 routine measurements, and the reason many published scores shrink when somebody else runs them.
 
-**Task.** Train on the TRAIN_N adults examined in 2005-2010, predict five-year death in the TEST_N
+**Task.** Train on the 16,517 adults examined in 2005-2010, predict five-year death in the 10,849
 adults examined in 2011-2014.
 
 **Kind.** Transfer: take a method that works on one dataset to another.

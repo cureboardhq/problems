@@ -5,7 +5,7 @@ panel, not the whole genome. MSK-IMPACT published that list for about ten thousa
 cancer types, with how long each patient lived afterwards. The question is how much of the outcome is
 written in the panel: which mutated genes shorten survival, beyond what the cancer type already says.
 
-**Task.** Train on TRAIN_N patients whose tumour was sequenced on a 410-gene panel, rank TEST_N others
+**Task.** Train on 6,060 patients whose tumour was sequenced on a 410-gene panel, rank 1,514 others
 by risk of dying. The score is the share of pairs of patients the model puts in the right order.
 
 **Kind.** Beat: beat the best score on the board.
