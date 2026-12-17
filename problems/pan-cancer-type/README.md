@@ -12,7 +12,7 @@ activity of 20,530 genes.
 **Kind.** Beat: beat the best score on the board.
 
 **Data.** [TCGA pan-cancer gene expression](https://xenabrowser.net/datapages/?host=https://tcga.xenahubs.net),
-the per-cohort "HiSeqV2" matrices published by UCSC Xena, log2(normalised count + 1). Only tumour
+the per-cohort "HiSeqV2" matrices published by UCSC Xena, log2(normalised count + 1). [Cureboard page](https://cureboard.org/datasets/tcga-gene-expression-by-rna-seq-ucsc-xena-one-matrix-of-20-530-genes-per-cancer). Only tumour
 samples are kept, one per patient. Please cite the TCGA Research Network and Goldman et al., Nature
 Biotechnology 2020 (UCSC Xena).
 

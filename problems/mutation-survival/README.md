@@ -11,7 +11,7 @@ by risk of dying. The score is the share of pairs of patients the model puts in 
 **Kind.** Beat: beat the best score on the board.
 
 **Data.** [MSK-IMPACT 2017](https://www.cbioportal.org/study/summary?id=msk_impact_2017), open on
-cBioPortal. Please cite Zehir et al., Nature Medicine 2017; cBioPortal (Cerami et al. 2012, Gao et
+cBioPortal. [Cureboard page](https://cureboard.org/datasets/msk-impact-clinical-sequencing-cohort-nat-med-2017-targeted-sequencing-of-10-945). Please cite Zehir et al., Nature Medicine 2017; cBioPortal (Cerami et al. 2012, Gao et
 al. 2013).
 
 `python problems/mutation-survival/prepare.py data/mutation-survival` downloads the data from its
