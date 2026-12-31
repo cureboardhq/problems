@@ -1,0 +1,6 @@
+{
+  "author": "WangYihao-Nik",
+  "kind": "entry",
+  "title": "Lead differences and gated temporal residual networks on short ECG windows",
+  "builds_on": "gregorybartolo-resnet1d-ensemble"
+}
